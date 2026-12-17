@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env*
+*.db
+*.sqlite*
+*.log
+sessions/
+captures/
+screenshots/
+*.png
+*.jpg
+*.mp4
+dist/
+build/
+.pytest_cache/

@@ -1,2 +1,15 @@
 # ScarletVineAssistant
-Local, rule-based hand analysis and strategy assistant for Silver Palace Scarlet Vine Match.
+
+실버 팰리스의 스칼렛 바인 매치에서 손패를 분석하고 제출·교체·상점 선택을 추천하는 비공식 Windows 프로젝트입니다. LLM이나 외부 API 없이 로컬에서 실행하는 것을 목표로 합니다.
+
+## 현재 단계
+
+설계와 프로젝트 구조를 준비했습니다. 아직 실행 가능한 앱이나 설치 파일은 없습니다. [개발 계획](docs/ROADMAP.md)에서 단계별 검증 기준을 확인하세요.
+
+## 구성
+
+- `src/scarlet_vine/` — 화면 인식, 점수 계산, 추천 UI를 구현할 Python 패키지
+- `tests/` — 합성 손패와 규칙별 테스트
+- `docs/` — 설계와 검증 계획
+
+게임 화면과 플레이 기록은 로컬에 보관합니다. 기여할 때는 계정 식별자가 담긴 원본 화면 대신 합성 데이터를 사용하세요.
