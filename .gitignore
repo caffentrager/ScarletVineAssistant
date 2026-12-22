@@ -14,3 +14,5 @@ screenshots/
 dist/
 build/
 .pytest_cache/
+assets/
+*.egg-info/

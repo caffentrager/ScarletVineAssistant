@@ -1,0 +1,2395 @@
+{
+  "source_url": "https://www.hideoutgacha.com/games/silver-palace/mini-games",
+  "source_chunk": "/_next/static/chunks/app/games/silver-palace/mini-games/page-1499ef933d7229dc.js",
+  "source_version": "1.0.0.17",
+  "fetched_at": "2026-12-22T15:53:20Z",
+  "gambit": {
+    "name": "Scarlet Gambit",
+    "intro": "Secrets are the currency of the realm, and the shadows of Silvernia belong to the ruthless. Here, those who hunt the truth play a silent, lethal game, brandishing Scarlet Vine cards like keen steel in their bids for dominance.\nStep into a war of minds, where your only weapon is your wit at the table. Play your hand, see through deceit, and unearth what lies buried beneath the vines.",
+    "rules": [
+      {
+        "title": "Scarlet Gambit",
+        "bullets": [
+          "Scarlet Gambit is a battle of wits without bullets. In the grand hall, those who uphold the creed that \"information is power\" gather to compete using special Scarlet Vine cards to score points."
+        ]
+      },
+      {
+        "title": "Difficulty",
+        "bullets": [
+          "Scarlet Gambit features 8 difficulty levels. Clearing each level unlocks the next. Different difficulties feature varying round counts and modifiers.",
+          "Intelligence Centre Lv. 1 unlocks: Difficulty I–III; Lv. 2 unlocks: Difficulty IV–VI; Lv. 3 unlocks: Difficulty VII; Lv. 4 unlocks: Difficulty VIII."
+        ]
+      },
+      {
+        "title": "Basic Gameplay",
+        "bullets": [
+          "Each match begins with a standard deck of 52 Scarlet Vine cards. Cards are ranked as: Ace (A), Face Cards (J, Q, K), and Number Cards (2–10); and sorted by suit into Rose, Feather, Snowflake, and Moon.",
+          "Use the Scarlet Vine cards in your hand to vie for points. The highest-ranking participant shall claim the final intelligence.",
+          "Defeating Contenders earns Insider Info, which can be used at Table Service to enhance your deck."
+        ]
+      },
+      {
+        "title": "Scarlet Finale",
+        "bullets": [
+          "From Difficulty IV onward, after clearing all rounds you may choose to continue into Scarlet Finale, which offers 8 additional bonus rounds.",
+          "In Scarlet Finale, all completion rewards can be claimed even upon failure.",
+          "Playing Scarlet Finale grants bonus Renown and additional Contention reward claims."
+        ]
+      },
+      {
+        "title": "Rewards",
+        "bullets": [
+          "First-time completion of each Scarlet Gambit difficulty grants generous rewards.",
+          "Playing Scarlet Gambit earns Renown, which unlocks a wealth of rewards at Scarlet Sojourn.",
+          "Contention reward claims are granted based on rounds played (no claims for failing within the first 3 rounds; +1 claim for every 4 rounds thereafter). Spend Free Time ×30 to exchange each claim for an Antique Coin reward."
+        ]
+      }
+    ],
+    "banner": "/images/silver-palace/minigames/banner-gambit.webp",
+    "free": 30,
+    "scene": "/images/silver-palace/minigames/scene-gambit.webp",
+    "table": "/images/silver-palace/minigames/scene-gambit-table.webp",
+    "deck": {
+      "Rose-A": "/images/silver-palace/minigames/card-rose-a.webp",
+      "Rose-K": "/images/silver-palace/minigames/card-rose-k.webp",
+      "Rose-Q": "/images/silver-palace/minigames/card-rose-q.webp",
+      "Rose-J": "/images/silver-palace/minigames/card-rose-j.webp",
+      "Rose-10": "/images/silver-palace/minigames/card-rose-10.webp",
+      "Rose-9": "/images/silver-palace/minigames/card-rose-9.webp",
+      "Rose-8": "/images/silver-palace/minigames/card-rose-8.webp",
+      "Rose-7": "/images/silver-palace/minigames/card-rose-7.webp",
+      "Rose-6": "/images/silver-palace/minigames/card-rose-6.webp",
+      "Rose-5": "/images/silver-palace/minigames/card-rose-5.webp",
+      "Rose-4": "/images/silver-palace/minigames/card-rose-4.webp",
+      "Rose-3": "/images/silver-palace/minigames/card-rose-3.webp",
+      "Rose-2": "/images/silver-palace/minigames/card-rose-2.webp",
+      "Feather-A": "/images/silver-palace/minigames/card-feather-a.webp",
+      "Feather-K": "/images/silver-palace/minigames/card-feather-k.webp",
+      "Feather-Q": "/images/silver-palace/minigames/card-feather-q.webp",
+      "Feather-J": "/images/silver-palace/minigames/card-feather-j.webp",
+      "Feather-10": "/images/silver-palace/minigames/card-feather-10.webp",
+      "Feather-9": "/images/silver-palace/minigames/card-feather-9.webp",
+      "Feather-8": "/images/silver-palace/minigames/card-feather-8.webp",
+      "Feather-7": "/images/silver-palace/minigames/card-feather-7.webp",
+      "Feather-6": "/images/silver-palace/minigames/card-feather-6.webp",
+      "Feather-5": "/images/silver-palace/minigames/card-feather-5.webp",
+      "Feather-4": "/images/silver-palace/minigames/card-feather-4.webp",
+      "Feather-3": "/images/silver-palace/minigames/card-feather-3.webp",
+      "Feather-2": "/images/silver-palace/minigames/card-feather-2.webp",
+      "Snowflake-A": "/images/silver-palace/minigames/card-snowflake-a.webp",
+      "Snowflake-K": "/images/silver-palace/minigames/card-snowflake-k.webp",
+      "Snowflake-Q": "/images/silver-palace/minigames/card-snowflake-q.webp",
+      "Snowflake-J": "/images/silver-palace/minigames/card-snowflake-j.webp",
+      "Snowflake-10": "/images/silver-palace/minigames/card-snowflake-10.webp",
+      "Snowflake-9": "/images/silver-palace/minigames/card-snowflake-9.webp",
+      "Snowflake-8": "/images/silver-palace/minigames/card-snowflake-8.webp",
+      "Snowflake-7": "/images/silver-palace/minigames/card-snowflake-7.webp",
+      "Snowflake-6": "/images/silver-palace/minigames/card-snowflake-6.webp",
+      "Snowflake-5": "/images/silver-palace/minigames/card-snowflake-5.webp",
+      "Snowflake-4": "/images/silver-palace/minigames/card-snowflake-4.webp",
+      "Snowflake-3": "/images/silver-palace/minigames/card-snowflake-3.webp",
+      "Snowflake-2": "/images/silver-palace/minigames/card-snowflake-2.webp",
+      "Moon-A": "/images/silver-palace/minigames/card-moon-a.webp",
+      "Moon-K": "/images/silver-palace/minigames/card-moon-k.webp",
+      "Moon-Q": "/images/silver-palace/minigames/card-moon-q.webp",
+      "Moon-J": "/images/silver-palace/minigames/card-moon-j.webp",
+      "Moon-10": "/images/silver-palace/minigames/card-moon-10.webp",
+      "Moon-9": "/images/silver-palace/minigames/card-moon-9.webp",
+      "Moon-8": "/images/silver-palace/minigames/card-moon-8.webp",
+      "Moon-7": "/images/silver-palace/minigames/card-moon-7.webp",
+      "Moon-6": "/images/silver-palace/minigames/card-moon-6.webp",
+      "Moon-5": "/images/silver-palace/minigames/card-moon-5.webp",
+      "Moon-4": "/images/silver-palace/minigames/card-moon-4.webp",
+      "Moon-3": "/images/silver-palace/minigames/card-moon-3.webp",
+      "Moon-2": "/images/silver-palace/minigames/card-moon-2.webp"
+    },
+    "rules_n": {
+      "InitialHands": "4",
+      "InitialDiscards": "4",
+      "HandLimit": "8",
+      "MaxJokerSlots": "5",
+      "MaxConsumableSlots": "2",
+      "InitialMoney": "5",
+      "ShopRefreshCost": "4",
+      "ShopRefreshCostAdd": "1",
+      "LeftHandsReward": "1",
+      "GlassCardBreakChance": "25"
+    },
+    "rarity": [
+      "Common",
+      "Rare",
+      "Epic",
+      "Supreme"
+    ],
+    "suits": [
+      {
+        "name": "Rose",
+        "img": "/images/silver-palace/minigames/suit-rose.webp"
+      },
+      {
+        "name": "Feather",
+        "img": "/images/silver-palace/minigames/suit-feather.webp"
+      },
+      {
+        "name": "Snowflake",
+        "img": "/images/silver-palace/minigames/suit-snowflake.webp"
+      },
+      {
+        "name": "Moon",
+        "img": "/images/silver-palace/minigames/suit-moon.webp"
+      }
+    ],
+    "hands": [
+      {
+        "type": 4,
+        "name": "Straight Flush",
+        "desc": "5 cards of sequential rank and the same suit.",
+        "cards": 5,
+        "chips": 100,
+        "mult": 10,
+        "gChips": 40,
+        "gMult": 5,
+        "img": "/images/silver-palace/minigames/hand-straightflush.webp"
+      },
+      {
+        "type": 5,
+        "name": "Four of a Kind",
+        "desc": "4 cards of the same rank (can be played with 1 non-scoring card).",
+        "cards": 4,
+        "chips": 80,
+        "mult": 8,
+        "gChips": 40,
+        "gMult": 4,
+        "img": "/images/silver-palace/minigames/hand-quads.webp"
+      },
+      {
+        "type": 6,
+        "name": "Full House",
+        "desc": "3 cards of one rank, and 2 cards of one other rank.",
+        "cards": 5,
+        "chips": 60,
+        "mult": 6,
+        "gChips": 25,
+        "gMult": 3,
+        "img": "/images/silver-palace/minigames/hand-fullhouse.webp"
+      },
+      {
+        "type": 7,
+        "name": "Flush",
+        "desc": "5 cards of the same suit.",
+        "cards": 5,
+        "chips": 50,
+        "mult": 6,
+        "gChips": 15,
+        "gMult": 3,
+        "img": "/images/silver-palace/minigames/hand-flush.webp"
+      },
+      {
+        "type": 8,
+        "name": "Straight",
+        "desc": "5 cards of sequential rank.",
+        "cards": 5,
+        "chips": 40,
+        "mult": 4,
+        "gChips": 30,
+        "gMult": 3,
+        "img": "/images/silver-palace/minigames/hand-straight.webp"
+      },
+      {
+        "type": 9,
+        "name": "Three of a Kind",
+        "desc": "3 cards of the same rank (can be played with 2 non-scoring cards).",
+        "cards": 3,
+        "chips": 40,
+        "mult": 3,
+        "gChips": 20,
+        "gMult": 2,
+        "img": "/images/silver-palace/minigames/hand-trips.webp"
+      },
+      {
+        "type": 10,
+        "name": "Two Pair",
+        "desc": "2 cards of one rank, and 2 cards of one other rank (can be played with 1 non-scoring card).",
+        "cards": 4,
+        "chips": 40,
+        "mult": 2,
+        "gChips": 20,
+        "gMult": 2,
+        "img": "/images/silver-palace/minigames/hand-twopair.webp"
+      },
+      {
+        "type": 11,
+        "name": "One Pair",
+        "desc": "2 cards of the same rank (can be played with 3 non-scoring cards).",
+        "cards": 2,
+        "chips": 30,
+        "mult": 2,
+        "gChips": 15,
+        "gMult": 2,
+        "img": "/images/silver-palace/minigames/hand-onepair.webp"
+      },
+      {
+        "type": 12,
+        "name": "High Card",
+        "desc": "Cards that form no particular hand (only the highest-rank card is scored).",
+        "cards": 1,
+        "chips": 10,
+        "mult": 1,
+        "gChips": 10,
+        "gMult": 2,
+        "img": "/images/silver-palace/minigames/hand-highcard.webp"
+      }
+    ],
+    "confidants": [
+      {
+        "id": 1,
+        "name": "Frost Crown",
+        "rarity": 1,
+        "buy": 5,
+        "buyMax": 10,
+        "sell": 2,
+        "text": "Snowflake cards grant +3 Integrity during scoring.",
+        "invite": false,
+        "odds": 1.86,
+        "img": "/images/silver-palace/minigames/conf-greedjoker.webp"
+      },
+      {
+        "id": 2,
+        "name": "Bloodrose Crown",
+        "rarity": 1,
+        "buy": 5,
+        "buyMax": 10,
+        "sell": 2,
+        "text": "Rose cards grant +3 Integrity during scoring.",
+        "invite": false,
+        "odds": 1.86,
+        "img": "/images/silver-palace/minigames/conf-lustjoker.webp"
+      },
+      {
+        "id": 3,
+        "name": "Crescent Crown",
+        "rarity": 1,
+        "buy": 5,
+        "buyMax": 10,
+        "sell": 2,
+        "text": "Moon cards grant +3 Integrity during scoring.",
+        "invite": false,
+        "odds": 1.86,
+        "img": "/images/silver-palace/minigames/conf-wrathjoker.webp"
+      },
+      {
+        "id": 4,
+        "name": "Windswept Crown",
+        "rarity": 1,
+        "buy": 5,
+        "buyMax": 10,
+        "sell": 2,
+        "text": "Feather cards grant +3 Integrity during scoring.",
+        "invite": false,
+        "odds": 1.86,
+        "img": "/images/silver-palace/minigames/conf-gluttonyjoker.webp"
+      },
+      {
+        "id": 5,
+        "name": "Pair Crown",
+        "rarity": 1,
+        "buy": 3,
+        "buyMax": 8,
+        "sell": 1,
+        "text": "Gain+8 Integrity if the cards played include a One Pair.",
+        "invite": false,
+        "odds": 1.86,
+        "img": "/images/silver-palace/minigames/conf-joyousjoker.webp"
+      },
+      {
+        "id": 6,
+        "name": "Trio Crown",
+        "rarity": 1,
+        "buy": 4,
+        "buyMax": 9,
+        "sell": 2,
+        "text": "Gain +12 Integrity if the cards played include a Three of a Kind.",
+        "invite": false,
+        "odds": 1.86,
+        "img": "/images/silver-palace/minigames/conf-eccentricjoker.webp"
+      },
+      {
+        "id": 7,
+        "name": "Mirror Crown",
+        "rarity": 1,
+        "buy": 5,
+        "buyMax": 10,
+        "sell": 2,
+        "text": "Gain +10 Integrity if the cards played include a Two Pairs.",
+        "invite": false,
+        "odds": 1.86,
+        "img": "/images/silver-palace/minigames/conf-lunaticjoker.webp"
+      },
+      {
+        "id": 8,
+        "name": "Flow Crown",
+        "rarity": 1,
+        "buy": 4,
+        "buyMax": 9,
+        "sell": 2,
+        "text": "Gain +12 Integrity if the cards played include a Straight.",
+        "invite": false,
+        "odds": 1.86,
+        "img": "/images/silver-palace/minigames/conf-wildjoker.webp"
+      },
+      {
+        "id": 9,
+        "name": "Family Crown",
+        "rarity": 1,
+        "buy": 4,
+        "buyMax": 9,
+        "sell": 2,
+        "text": "Gain +10 Integrity if the cards played include a Flush.",
+        "invite": false,
+        "odds": 1.86,
+        "img": "/images/silver-palace/minigames/conf-zanyjoker.webp"
+      },
+      {
+        "id": 10,
+        "name": "Gemini Crown",
+        "rarity": 1,
+        "buy": 3,
+        "buyMax": 8,
+        "sell": 1,
+        "text": "Gain +50 Chips if the cards played include a One Pair.",
+        "invite": false,
+        "odds": 1.86,
+        "img": "/images/silver-palace/minigames/conf-treacherousjoker.webp"
+      },
+      {
+        "id": 11,
+        "name": "Triple Crown",
+        "rarity": 1,
+        "buy": 4,
+        "buyMax": 9,
+        "sell": 2,
+        "text": "Gain +80 Chips if the cards played include a Three of a Kind.",
+        "invite": false,
+        "odds": 1.86,
+        "img": "/images/silver-palace/minigames/conf-cunningjoker.webp"
+      },
+      {
+        "id": 12,
+        "name": "Synergy Crown",
+        "rarity": 1,
+        "buy": 4,
+        "buyMax": 9,
+        "sell": 2,
+        "text": "Gain +60 Chips if the cards played include a Two Pairs.",
+        "invite": false,
+        "odds": 1.86,
+        "img": "/images/silver-palace/minigames/conf-cleverjoker.webp"
+      },
+      {
+        "id": 13,
+        "name": "Consecutive Crown",
+        "rarity": 1,
+        "buy": 4,
+        "buyMax": 9,
+        "sell": 2,
+        "text": "Gain +60 Chips if the cards played include a Straight.",
+        "invite": false,
+        "odds": 1.86,
+        "img": "/images/silver-palace/minigames/conf-insidiousjoker.webp"
+      },
+      {
+        "id": 14,
+        "name": "Lineage Crown",
+        "rarity": 1,
+        "buy": 4,
+        "buyMax": 9,
+        "sell": 2,
+        "text": "Gain +60 Chips if the cards played include a Flush.",
+        "invite": false,
+        "odds": 1.86,
+        "img": "/images/silver-palace/minigames/conf-shrewdjoker.webp"
+      },
+      {
+        "id": 15,
+        "name": "Radiatio",
+        "rarity": 1,
+        "buy": 3,
+        "buyMax": 8,
+        "sell": 1,
+        "text": "Every card played counts toward your score.",
+        "invite": false,
+        "odds": 1.86,
+        "img": "/images/silver-palace/minigames/conf-splash.webp"
+      },
+      {
+        "id": 16,
+        "name": "Wax Collector",
+        "rarity": 2,
+        "buy": 6,
+        "buyMax": 11,
+        "sell": 3,
+        "text": "This Confidant gains ×X Integrity for every 3 Wax Seals used.",
+        "invite": false,
+        "odds": 0.83,
+        "img": "/images/silver-palace/minigames/conf-useitem.webp"
+      },
+      {
+        "id": 17,
+        "name": "Silverium Insight",
+        "rarity": 1,
+        "buy": 6,
+        "buyMax": 11,
+        "sell": 3,
+        "text": "Gain 4 Insider Info at the end of the turn.",
+        "invite": false,
+        "odds": 1.86,
+        "img": "/images/silver-palace/minigames/conf-goldenjoker.webp"
+      },
+      {
+        "id": 18,
+        "name": "Clemency",
+        "rarity": 2,
+        "buy": 7,
+        "buyMax": 12,
+        "sell": 3,
+        "text": "Flushes and Straights can be formed from 4 cards.",
+        "invite": true,
+        "odds": 0.83,
+        "img": "/images/silver-palace/minigames/conf-fourfinger.webp"
+      },
+      {
+        "id": 19,
+        "name": "Family Ties",
+        "rarity": 3,
+        "buy": 8,
+        "buyMax": 13,
+        "sell": 4,
+        "text": "Gain ×7 Integrity if the cards played include a Flush.",
+        "invite": false,
+        "odds": 1.03,
+        "img": "/images/silver-palace/minigames/conf-tribe.webp"
+      },
+      {
+        "id": 20,
+        "name": "Alliance",
+        "rarity": 2,
+        "buy": 7,
+        "buyMax": 12,
+        "sell": 3,
+        "text": "Snowflakes and Roses are considered the same suit. Moons and Feathers are considered the same suit.",
+        "invite": false,
+        "odds": 0.83,
+        "img": "/images/silver-palace/minigames/conf-blurredjoker.webp"
+      },
+      {
+        "id": 21,
+        "name": "The Deal",
+        "rarity": 2,
+        "buy": 7,
+        "buyMax": 12,
+        "sell": 3,
+        "text": "Maximum hand size -1. Gain an extra 3 discards.",
+        "invite": true,
+        "odds": 0.83,
+        "img": "/images/silver-palace/minigames/conf-happyandy.webp"
+      },
+      {
+        "id": 22,
+        "name": "Betrayal",
+        "rarity": 2,
+        "buy": 6,
+        "buyMax": 11,
+        "sell": 3,
+        "text": "This Confidant gains +5 Chips for every 1 Face cards discarded.",
+        "invite": false,
+        "odds": 0.83,
+        "img": "/images/silver-palace/minigames/conf-king.webp"
+      },
+      {
+        "id": 23,
+        "name": "Austerity",
+        "rarity": 4,
+        "buy": 8,
+        "buyMax": 13,
+        "sell": 4,
+        "text": "This Confidant gains ×0.3 Integrity if you have 3 or more discards remaining at the end of the turn.",
+        "invite": false,
+        "odds": 1.29,
+        "img": "/images/silver-palace/minigames/conf-discordgrow.webp"
+      },
+      {
+        "id": 24,
+        "name": "Frugality",
+        "rarity": 1,
+        "buy": 5,
+        "buyMax": 10,
+        "sell": 2,
+        "text": "This Confidant gains +25 Chips for each remaining discard.",
+        "invite": false,
+        "odds": 1.86,
+        "img": "/images/silver-palace/minigames/conf-thebanner.webp"
+      },
+      {
+        "id": 25,
+        "name": "Commoner's Chronicle",
+        "rarity": 1,
+        "buy": 5,
+        "buyMax": 10,
+        "sell": 2,
+        "text": "Gain 5 Insider Info when you discard 2 or more Insignia cards.",
+        "invite": true,
+        "odds": 1.86,
+        "img": "/images/silver-palace/minigames/conf-discordmoney.webp"
+      },
+      {
+        "id": 26,
+        "name": "Odd Supremacy",
+        "rarity": 2,
+        "buy": 8,
+        "buyMax": 13,
+        "sell": 4,
+        "text": "Odd-ranked cards (A, 9, 7, 5, and 3) played trigger X extra times during scoring.",
+        "invite": false,
+        "odds": 0.83,
+        "img": "/images/silver-palace/minigames/conf-failedstandup.webp"
+      },
+      {
+        "id": 27,
+        "name": "Even Supremacy",
+        "rarity": 2,
+        "buy": 6,
+        "buyMax": 11,
+        "sell": 3,
+        "text": "Even-ranked cards (10, 8, 6, 4, and 2) played trigger X extra times during scoring.",
+        "invite": false,
+        "odds": 0.83,
+        "img": "/images/silver-palace/minigames/conf-failedstandup1.webp"
+      },
+      {
+        "id": 28,
+        "name": "Rhythm Crown",
+        "rarity": 1,
+        "buy": 5,
+        "buyMax": 10,
+        "sell": 2,
+        "text": "This Confidant gains +8 Chips when the cards played include a Straight.",
+        "invite": false,
+        "odds": 1.86,
+        "img": "/images/silver-palace/minigames/conf-therunner.webp"
+      },
+      {
+        "id": 29,
+        "name": "Leap of Faith",
+        "rarity": 2,
+        "buy": 7,
+        "buyMax": 12,
+        "sell": 3,
+        "text": "Allows a 1-rank leeway for cards used to form a Straight.",
+        "invite": false,
+        "odds": 0.83,
+        "img": "/images/silver-palace/minigames/conf-shortcut.webp"
+      },
+      {
+        "id": 30,
+        "name": "Straight and Narrow",
+        "rarity": 3,
+        "buy": 8,
+        "buyMax": 13,
+        "sell": 4,
+        "text": "Grants ×8 Integrity when the cards played include a Straight.",
+        "invite": false,
+        "odds": 1.03,
+        "img": "/images/silver-palace/minigames/conf-order.webp"
+      },
+      {
+        "id": 31,
+        "name": "Ensemble",
+        "rarity": 3,
+        "buy": 5,
+        "buyMax": 10,
+        "sell": 2,
+        "text": "All cards are considered Face cards.",
+        "invite": true,
+        "odds": 1.03,
+        "img": "/images/silver-palace/minigames/conf-vision.webp"
+      },
+      {
+        "id": 32,
+        "name": "Elite Privilege",
+        "rarity": 1,
+        "buy": 4,
+        "buyMax": 9,
+        "sell": 2,
+        "text": "Face cards played grant +30 Chips during scoring.",
+        "invite": false,
+        "odds": 1.86,
+        "img": "/images/silver-palace/minigames/conf-horrorface.webp"
+      },
+      {
+        "id": 33,
+        "name": "Grand Debut",
+        "rarity": 1,
+        "buy": 5,
+        "buyMax": 10,
+        "sell": 2,
+        "text": "Face cards played grant +6 Integrity during scoring.",
+        "invite": false,
+        "odds": 1.86,
+        "img": "/images/silver-palace/minigames/conf-jqkmult.webp"
+      },
+      {
+        "id": 34,
+        "name": "Encore",
+        "rarity": 3,
+        "buy": 6,
+        "buyMax": 11,
+        "sell": 3,
+        "text": "Face cards played trigger 1 extra times during scoring.",
+        "invite": false,
+        "odds": 1.03,
+        "img": "/images/silver-palace/minigames/conf-comedyandtragedy.webp"
+      },
+      {
+        "id": 35,
+        "name": "Coronation",
+        "rarity": 4,
+        "buy": 8,
+        "buyMax": 13,
+        "sell": 4,
+        "text": "K and Q cards played grant ×X Integrity during scoring.",
+        "invite": false,
+        "odds": 1.29,
+        "img": "/images/silver-palace/minigames/conf-triboulet.webp"
+      },
+      {
+        "id": 36,
+        "name": "Cornered Crown",
+        "rarity": 1,
+        "buy": 5,
+        "buyMax": 10,
+        "sell": 2,
+        "text": "Grants +15 Integrity while you have 2 or more discards remaining.",
+        "invite": false,
+        "odds": 1.86,
+        "img": "/images/silver-palace/minigames/conf-discordmult.webp"
+      },
+      {
+        "id": 37,
+        "name": "Chaos Crown",
+        "rarity": 2,
+        "buy": 6,
+        "buyMax": 11,
+        "sell": 3,
+        "text": "Gain +8 Chips for every Chaos card currently in your deck.",
+        "invite": false,
+        "odds": 0.83,
+        "img": "/images/silver-palace/minigames/conf-stonejoker.webp"
+      },
+      {
+        "id": 38,
+        "name": "The Benevolent",
+        "rarity": 2,
+        "buy": 7,
+        "buyMax": 12,
+        "sell": 3,
+        "text": "This Confidant gains ×0.25 Integrity for each card added to your deck.",
+        "invite": true,
+        "odds": 0.83,
+        "img": "/images/silver-palace/minigames/conf-hologram.webp"
+      },
+      {
+        "id": 39,
+        "name": "Chaos Summoner",
+        "rarity": 2,
+        "buy": 6,
+        "buyMax": 11,
+        "sell": 3,
+        "text": "Add 1 Chaos cards to your deck at the start of the turn.",
+        "invite": false,
+        "odds": 0.83,
+        "img": "/images/silver-palace/minigames/conf-marblejoker.webp"
+      },
+      {
+        "id": 40,
+        "name": "Acquaintances",
+        "rarity": 1,
+        "buy": 4,
+        "buyMax": 9,
+        "sell": 2,
+        "text": "This Confidant gains +3 Integrity for every Confidant you own.",
+        "invite": false,
+        "odds": 1.86,
+        "img": "/images/silver-palace/minigames/conf-abstractjoker.webp"
+      },
+      {
+        "id": 41,
+        "name": "Fortune Crown",
+        "rarity": 2,
+        "buy": 5,
+        "buyMax": 10,
+        "sell": 2,
+        "text": "Has a X% chance to increase the levels of cards played.",
+        "invite": false,
+        "odds": 0.83,
+        "img": "/images/silver-palace/minigames/conf-spacejoker.webp"
+      },
+      {
+        "id": 42,
+        "name": "Final Throes",
+        "rarity": 2,
+        "buy": 6,
+        "buyMax": 11,
+        "sell": 3,
+        "text": "Grants ×3 Integrity with the last card you play each turn.",
+        "invite": false,
+        "odds": 0.83,
+        "img": "/images/silver-palace/minigames/conf-acrobat.webp"
+      },
+      {
+        "id": 43,
+        "name": "Professional Quaffer",
+        "rarity": 2,
+        "buy": 6,
+        "buyMax": 11,
+        "sell": 3,
+        "text": "Gain 1 Insider Info at the end of the turn for every Lager you've drunk this game.",
+        "invite": true,
+        "odds": 0.83,
+        "img": "/images/silver-palace/minigames/conf-satellite.webp"
+      },
+      {
+        "id": 44,
+        "name": "The Lurker",
+        "rarity": 2,
+        "buy": 7,
+        "buyMax": 12,
+        "sell": 3,
+        "text": "Gain ×0.15 Integrity for every 2 Insignia cards in your deck.",
+        "invite": false,
+        "odds": 0.83,
+        "img": "/images/silver-palace/minigames/conf-steeljoker.webp"
+      },
+      {
+        "id": 45,
+        "name": "Convergence Crown",
+        "rarity": 1,
+        "buy": 4,
+        "buyMax": 9,
+        "sell": 2,
+        "text": "Even-ranked cards (10, 8, 6, 4, 2) grant +4 Integrity during scoring.",
+        "invite": false,
+        "odds": 1.86,
+        "img": "/images/silver-palace/minigames/conf-evensteven.webp"
+      },
+      {
+        "id": 46,
+        "name": "Wonder Crown",
+        "rarity": 1,
+        "buy": 4,
+        "buyMax": 9,
+        "sell": 2,
+        "text": "Odd-ranked cards (A, 9, 7, 5, 3) grant +X Chips during scoring.",
+        "invite": false,
+        "odds": 1.86,
+        "img": "/images/silver-palace/minigames/conf-oddtodd.webp"
+      },
+      {
+        "id": 47,
+        "name": "Devouring Crown",
+        "rarity": 2,
+        "buy": 7,
+        "buyMax": 12,
+        "sell": 3,
+        "text": "For every Insignia card played, remove the Insignia effect from that card during scoring. This Confidant gains ×0.1 Integrity.",
+        "invite": true,
+        "odds": 0.83,
+        "img": "/images/silver-palace/minigames/conf-vampire.webp"
+      },
+      {
+        "id": 48,
+        "name": "The Privileged",
+        "rarity": 1,
+        "buy": 4,
+        "buyMax": 9,
+        "sell": 2,
+        "text": "Maximum hand size +1.",
+        "invite": false,
+        "odds": 1.86,
+        "img": "/images/silver-palace/minigames/conf-juggler.webp"
+      },
+      {
+        "id": 49,
+        "name": "The Fastidious",
+        "rarity": 1,
+        "buy": 4,
+        "buyMax": 9,
+        "sell": 2,
+        "text": "Discards +1.",
+        "invite": false,
+        "odds": 1.86,
+        "img": "/images/silver-palace/minigames/conf-drunkard.webp"
+      },
+      {
+        "id": 50,
+        "name": "Ouroboros Crown",
+        "rarity": 1,
+        "buy": 4,
+        "buyMax": 9,
+        "sell": 2,
+        "text": "For every 2 Insignia cards played this round, gain +1 discards.",
+        "invite": false,
+        "odds": 1.86,
+        "img": "/images/silver-palace/minigames/conf-doctor1.webp"
+      },
+      {
+        "id": 51,
+        "name": "Goodwill Crown",
+        "rarity": 2,
+        "buy": 6,
+        "buyMax": 11,
+        "sell": 3,
+        "text": "Adds the level sum of the current cards ×2 to Integrity.",
+        "invite": false,
+        "odds": 0.83,
+        "img": "/images/silver-palace/minigames/conf-handalllevelmult.webp"
+      },
+      {
+        "id": 52,
+        "name": "Favoured Crown",
+        "rarity": 2,
+        "buy": 7,
+        "buyMax": 12,
+        "sell": 3,
+        "text": "For every 4 One Pairs played, increase the One Pair level by 10.",
+        "invite": false,
+        "odds": 0.83,
+        "img": "/images/silver-palace/minigames/conf-handlevelup.webp"
+      },
+      {
+        "id": 53,
+        "name": "Steadfast Crown",
+        "rarity": 2,
+        "buy": 4,
+        "buyMax": 9,
+        "sell": 2,
+        "text": "When a High Card is played consecutively, gain 5 Insider Info.",
+        "invite": true,
+        "odds": 0.83,
+        "img": "/images/silver-palace/minigames/conf-samehand.webp"
+      },
+      {
+        "id": 54,
+        "name": "Mirror Seer",
+        "rarity": 1,
+        "buy": 5,
+        "buyMax": 10,
+        "sell": 2,
+        "text": "This Confidant gains +11 Integrity if the cards played include a One Pair.",
+        "invite": false,
+        "odds": 1.86,
+        "img": "/images/silver-palace/minigames/conf-handgrow.webp"
+      },
+      {
+        "id": 55,
+        "name": "Double Dealer",
+        "rarity": 1,
+        "buy": 5,
+        "buyMax": 10,
+        "sell": 2,
+        "text": "This Confidant gains ×0.1 Integrity if you win within 1 play. Otherwise, gain 3 Insider Info.",
+        "invite": true,
+        "odds": 1.86,
+        "img": "/images/silver-palace/minigames/conf-oneturnkill.webp"
+      },
+      {
+        "id": 56,
+        "name": "Sensationalist",
+        "rarity": 3,
+        "buy": 8,
+        "buyMax": 13,
+        "sell": 4,
+        "text": "This Confidant gains +4 Integrity for every 1 unscored cards played.",
+        "invite": false,
+        "odds": 1.03,
+        "img": "/images/silver-palace/minigames/conf-poor1.webp"
+      },
+      {
+        "id": 57,
+        "name": "Gold Rush",
+        "rarity": 3,
+        "buy": 8,
+        "buyMax": 13,
+        "sell": 4,
+        "text": "Adds a random Insignia effect to scored cards if a High Card is played. (Does not replace existing Insignias.)",
+        "invite": false,
+        "odds": 1.03,
+        "img": "/images/silver-palace/minigames/conf-magic.webp"
+      },
+      {
+        "id": 58,
+        "name": "Saboteur",
+        "rarity": 4,
+        "buy": 8,
+        "buyMax": 13,
+        "sell": 4,
+        "text": "This Confidant gains +20 Chips ×0.1 Integrity for each refresh in Table Service.",
+        "invite": true,
+        "odds": 1.29,
+        "img": "/images/silver-palace/minigames/conf-refreshstronger2.webp"
+      },
+      {
+        "id": 59,
+        "name": "Higher Education",
+        "rarity": 2,
+        "buy": 5,
+        "buyMax": 10,
+        "sell": 2,
+        "text": "This Confidant gains +1 Chips for each level of the card type played.",
+        "invite": false,
+        "odds": 0.83,
+        "img": "/images/silver-palace/minigames/conf-handlevelchips.webp"
+      },
+      {
+        "id": 60,
+        "name": null,
+        "rarity": 1,
+        "buy": 3,
+        "buyMax": 8,
+        "sell": 1,
+        "text": null,
+        "invite": false,
+        "odds": 1.86,
+        "img": "/images/silver-palace/minigames/conf-uniqueranks.webp"
+      },
+      {
+        "id": 61,
+        "name": null,
+        "rarity": 1,
+        "buy": 5,
+        "buyMax": 10,
+        "sell": 2,
+        "text": null,
+        "invite": false,
+        "odds": 1.86,
+        "img": "/images/silver-palace/minigames/conf-suitstraight.webp"
+      },
+      {
+        "id": 62,
+        "name": null,
+        "rarity": 1,
+        "buy": 5,
+        "buyMax": 10,
+        "sell": 2,
+        "text": null,
+        "invite": false,
+        "odds": 1.86,
+        "img": "/images/silver-palace/minigames/conf-fullhand.webp"
+      },
+      {
+        "id": 63,
+        "name": null,
+        "rarity": 1,
+        "buy": 4,
+        "buyMax": 9,
+        "sell": 2,
+        "text": null,
+        "invite": false,
+        "odds": 1.86,
+        "img": "/images/silver-palace/minigames/conf-twocrads.webp"
+      },
+      {
+        "id": 64,
+        "name": null,
+        "rarity": 1,
+        "buy": 3,
+        "buyMax": 8,
+        "sell": 1,
+        "text": null,
+        "invite": false,
+        "odds": 1.86,
+        "img": "/images/silver-palace/minigames/conf-sparecards.webp"
+      },
+      {
+        "id": 65,
+        "name": null,
+        "rarity": 2,
+        "buy": 6,
+        "buyMax": 11,
+        "sell": 3,
+        "text": null,
+        "invite": false,
+        "odds": 0.83,
+        "img": "/images/silver-palace/minigames/conf-carddestruction.webp"
+      },
+      {
+        "id": 66,
+        "name": null,
+        "rarity": 4,
+        "buy": 8,
+        "buyMax": 13,
+        "sell": 4,
+        "text": null,
+        "invite": false,
+        "odds": 1.29,
+        "img": "/images/silver-palace/minigames/conf-facedestruction.webp"
+      },
+      {
+        "id": 67,
+        "name": null,
+        "rarity": 2,
+        "buy": 6,
+        "buyMax": 11,
+        "sell": 3,
+        "text": null,
+        "invite": false,
+        "odds": 0.83,
+        "img": "/images/silver-palace/minigames/conf-thindeck.webp"
+      },
+      {
+        "id": 68,
+        "name": null,
+        "rarity": 2,
+        "buy": 6,
+        "buyMax": 11,
+        "sell": 3,
+        "text": null,
+        "invite": false,
+        "odds": 0.83,
+        "img": "/images/silver-palace/minigames/conf-luckytrigger.webp"
+      },
+      {
+        "id": 69,
+        "name": null,
+        "rarity": 3,
+        "buy": 8,
+        "buyMax": 13,
+        "sell": 4,
+        "text": null,
+        "invite": false,
+        "odds": 1.03,
+        "img": "/images/silver-palace/minigames/conf-markvariety.webp"
+      },
+      {
+        "id": 70,
+        "name": null,
+        "rarity": 2,
+        "buy": 6,
+        "buyMax": 11,
+        "sell": 3,
+        "text": null,
+        "invite": false,
+        "odds": 0.83,
+        "img": "/images/silver-palace/minigames/conf-lagrehand.webp"
+      },
+      {
+        "id": 71,
+        "name": null,
+        "rarity": 2,
+        "buy": 6,
+        "buyMax": 11,
+        "sell": 3,
+        "text": null,
+        "invite": false,
+        "odds": 0.83,
+        "img": "/images/silver-palace/minigames/conf-sparepair.webp"
+      },
+      {
+        "id": 72,
+        "name": null,
+        "rarity": 1,
+        "buy": 5,
+        "buyMax": 10,
+        "sell": 2,
+        "text": null,
+        "invite": false,
+        "odds": 1.86,
+        "img": "/images/silver-palace/minigames/conf-plaincards.webp"
+      }
+    ],
+    "lagers": [
+      {
+        "name": "Golden Lager",
+        "hand": "One Pair",
+        "buy": 3,
+        "sell": 1,
+        "text": "Increases the level of One Pairs. Gain +15 Chips and +2 Integrity.",
+        "img": "/images/silver-palace/minigames/lager-1.webp"
+      },
+      {
+        "name": "Triple Brew Lager",
+        "hand": "Three of a Kind",
+        "buy": 3,
+        "sell": 1,
+        "text": "Increases the level of Three of a Kinds. Gain +20 Chips and +2 Integrity.",
+        "img": "/images/silver-palace/minigames/lager-2.webp"
+      },
+      {
+        "name": "Smokey Lager",
+        "hand": "Full House",
+        "buy": 3,
+        "sell": 1,
+        "text": "Increases the level of Full Houses. Gain +25 Chips and +3 Integrity.",
+        "img": "/images/silver-palace/minigames/lager-3.webp"
+      },
+      {
+        "name": "Quadra Lager",
+        "hand": "Four of a Kind",
+        "buy": 3,
+        "sell": 1,
+        "text": "Increases the level of Four of a Kinds. Gain +40 Chips and +4 Integrity.",
+        "img": "/images/silver-palace/minigames/lager-4.webp"
+      },
+      {
+        "name": "Unity Lager",
+        "hand": "Flush",
+        "buy": 3,
+        "sell": 1,
+        "text": "Increases the level of Flushes. Gain +15 Chips and +3 Integrity.",
+        "img": "/images/silver-palace/minigames/lager-5.webp"
+      },
+      {
+        "name": "Five Moons Lager",
+        "hand": "Straight",
+        "buy": 3,
+        "sell": 1,
+        "text": "Increases the level of Straights. Gain +30 Chips and +3 Integrity.",
+        "img": "/images/silver-palace/minigames/lager-6.webp"
+      },
+      {
+        "name": "Double Strength Lager",
+        "hand": "Two Pair",
+        "buy": 3,
+        "sell": 1,
+        "text": "Increases the level of Two Pairs. Gain +20 Chips and +2 Integrity.",
+        "img": "/images/silver-palace/minigames/lager-7.webp"
+      },
+      {
+        "name": "Ambrosia Lager",
+        "hand": "Straight Flush",
+        "buy": 3,
+        "sell": 1,
+        "text": "Increases the level of Straight Flushes. Gain +40 Chips and +5 Integrity.",
+        "img": "/images/silver-palace/minigames/lager-8.webp"
+      },
+      {
+        "name": "Solo Lager",
+        "hand": "High Card",
+        "buy": 3,
+        "sell": 1,
+        "text": "Increases the level of High Cards. Gain +10 Chips and +2 Integrity.",
+        "img": "/images/silver-palace/minigames/lager-9.webp"
+      }
+    ],
+    "seals": [
+      {
+        "id": 1,
+        "name": "Empowerment",
+        "buy": 3,
+        "sell": 1,
+        "text": "Apply the Bellow Insignia to 2 selected cards. (Bellow Insignia: +4 Integrity)",
+        "img": "/images/silver-palace/minigames/seal-1.webp"
+      },
+      {
+        "id": 2,
+        "name": "Ascension",
+        "buy": 3,
+        "sell": 1,
+        "text": "Apply the Seize Insignia to 2 selected cards. (Seize Insignia: +30 Chips)",
+        "img": "/images/silver-palace/minigames/seal-2.webp"
+      },
+      {
+        "id": 3,
+        "name": "Alchemy",
+        "buy": 3,
+        "sell": 1,
+        "text": "Apply the Morph Insignia to 1 selected cards. (Morph Insignia: counts as any suit)",
+        "img": "/images/silver-palace/minigames/seal-3.webp"
+      },
+      {
+        "id": 4,
+        "name": "Data Leak",
+        "buy": 4,
+        "sell": 3,
+        "text": "Double your Insider Info to a maximum of X.",
+        "img": "/images/silver-palace/minigames/seal-4.webp"
+      },
+      {
+        "id": 5,
+        "name": "Frost Over",
+        "buy": 2,
+        "sell": 1,
+        "text": "Transform up to 3 cards of your choice into Snowflake cards.",
+        "img": "/images/silver-palace/minigames/seal-5.webp"
+      },
+      {
+        "id": 6,
+        "name": "Spout Wings",
+        "buy": 2,
+        "sell": 1,
+        "text": "Transform up to 3 cards of your choice into Feather cards.",
+        "img": "/images/silver-palace/minigames/seal-6.webp"
+      },
+      {
+        "id": 7,
+        "name": "Verdant Growth",
+        "buy": 2,
+        "sell": 1,
+        "text": "Transform up to 3 cards of your choice into Rose cards.",
+        "img": "/images/silver-palace/minigames/seal-7.webp"
+      },
+      {
+        "id": 8,
+        "name": "Moonlight Fervour",
+        "buy": 2,
+        "sell": 1,
+        "text": "Transform up to 3 cards of your choice into Moon cards.",
+        "img": "/images/silver-palace/minigames/seal-8.webp"
+      },
+      {
+        "id": 9,
+        "name": "Transformation",
+        "buy": 3,
+        "sell": 1,
+        "text": "Apply the Chaos Insignia to 1 selected cards. (Chaos Insignia: +50 Chips, no rank, no suit)",
+        "img": "/images/silver-palace/minigames/seal-9.webp"
+      },
+      {
+        "id": 10,
+        "name": "Disappearance",
+        "buy": 3,
+        "sell": 1,
+        "text": "Apply the Lurk Insignia to 1 selected cards. (Lurk Insignia: ×1.5 Integrity while this card remains in your hand)",
+        "img": "/images/silver-palace/minigames/seal-10.webp"
+      },
+      {
+        "id": 11,
+        "name": "Offering",
+        "buy": 3,
+        "sell": 1,
+        "text": "Apply the Sacrifice Insignia to 1 selected cards. (Sacrifice Insignia: ×2 Integrity, 25% chance of this card being destroyed when played)",
+        "img": "/images/silver-palace/minigames/seal-11.webp"
+      },
+      {
+        "id": 12,
+        "name": "Chains",
+        "buy": 3,
+        "sell": 1,
+        "text": "Apply the Bind Insignia to 1 selected cards. (Bind Insignia: gain 3 Insider Info at the end of the round if this card is still in your hand)",
+        "img": "/images/silver-palace/minigames/seal-12.webp"
+      },
+      {
+        "id": 13,
+        "name": "Deterrence",
+        "buy": 5,
+        "sell": 2,
+        "text": "Apply Fear to 1 selected cards. (Fear: +50 Chips)",
+        "img": "/images/silver-palace/minigames/seal-13.webp"
+      },
+      {
+        "id": 14,
+        "name": "Affectation",
+        "buy": 6,
+        "sell": 3,
+        "text": "Apply Cunning to 1 selected cards. (Cunning: +10 Integrity)",
+        "img": "/images/silver-palace/minigames/seal-14.webp"
+      },
+      {
+        "id": 15,
+        "name": "Ingratiation",
+        "buy": 7,
+        "sell": 3,
+        "text": "Apply Delight to 1 selected cards. (Delight: ×1.5 Integrity)",
+        "img": "/images/silver-palace/minigames/seal-15.webp"
+      },
+      {
+        "id": 16,
+        "name": "Fission",
+        "buy": 5,
+        "sell": 2,
+        "text": "Duplicate 1 selected cards.",
+        "img": null
+      },
+      {
+        "id": 17,
+        "name": null,
+        "buy": 3,
+        "sell": 1,
+        "text": null,
+        "img": "/images/silver-palace/minigames/seal-17.webp"
+      },
+      {
+        "id": 18,
+        "name": null,
+        "buy": 3,
+        "sell": 1,
+        "text": null,
+        "img": "/images/silver-palace/minigames/seal-18.webp"
+      }
+    ],
+    "insignias": [
+      {
+        "name": "Seize",
+        "text": "+30 Chips",
+        "img": "/images/silver-palace/minigames/insignia-1.webp"
+      },
+      {
+        "name": "Bellow",
+        "text": "+4 Integrity",
+        "img": "/images/silver-palace/minigames/insignia-2.webp"
+      },
+      {
+        "name": "Morph",
+        "text": "Can be treated as any suit.",
+        "img": "/images/silver-palace/minigames/insignia-3.webp"
+      },
+      {
+        "name": "Sacrifice",
+        "text": "Gain ×2 Integrity. This card has a 25% chance of being destroyed when played.",
+        "img": "/images/silver-palace/minigames/insignia-4.webp"
+      },
+      {
+        "name": "Lurk",
+        "text": "Gain ×1.5 Integrity while this card remains in your hand.",
+        "img": "/images/silver-palace/minigames/insignia-5.webp"
+      },
+      {
+        "name": "Bind",
+        "text": "Gain 3 Insider Info at the end of the round if this card is still in your hand.",
+        "img": "/images/silver-palace/minigames/insignia-6.webp"
+      },
+      {
+        "name": "Opportune Moment",
+        "text": "Grants a X% chance to gain +20 Integrity. Grants a X% chance to gain 20 Insider Info.",
+        "img": "/images/silver-palace/minigames/insignia-7.webp"
+      },
+      {
+        "name": "Chaos",
+        "text": "This card has no rank or suit. Gain +50 Chips.",
+        "img": null
+      }
+    ],
+    "editions": [
+      {
+        "name": "Fear",
+        "text": "+50 Chips"
+      },
+      {
+        "name": "Cunning",
+        "text": "+10 Integrity"
+      },
+      {
+        "name": "Delight",
+        "text": "×1.5 Integrity"
+      },
+      {
+        "name": "Fervour",
+        "text": "+1 Confidant Limit"
+      },
+      {
+        "name": "Fate",
+        "text": "Cannot be sold or destroyed."
+      }
+    ],
+    "packs": [
+      {
+        "price": 6,
+        "shows": 3,
+        "keep": 1
+      },
+      {
+        "price": 8,
+        "shows": 5,
+        "keep": 2
+      },
+      {
+        "price": 10,
+        "shows": 6,
+        "keep": 1
+      }
+    ],
+    "players": [
+      {
+        "id": 1,
+        "char": "red-rose",
+        "intel": 1,
+        "back": "/images/silver-palace/minigames/back-1.webp",
+        "portrait": "/images/silver-palace/minigames/contender-1.webp",
+        "art": "/images/silver-palace/minigames/contender-art-1.webp",
+        "stage": "/images/silver-palace/minigames/contender-stage-1.webp"
+      },
+      {
+        "id": 2,
+        "char": "alf",
+        "intel": 1,
+        "back": "/images/silver-palace/minigames/back-2.webp",
+        "portrait": "/images/silver-palace/minigames/contender-2.webp",
+        "art": "/images/silver-palace/minigames/contender-art-2.webp",
+        "stage": "/images/silver-palace/minigames/contender-stage-2.webp"
+      },
+      {
+        "id": 3,
+        "char": "lorin",
+        "intel": 4,
+        "back": "/images/silver-palace/minigames/back-3.webp",
+        "portrait": "/images/silver-palace/minigames/contender-3.webp",
+        "art": "/images/silver-palace/minigames/contender-art-3.webp",
+        "stage": "/images/silver-palace/minigames/contender-stage-3.webp"
+      },
+      {
+        "id": 4,
+        "char": "bentham",
+        "intel": 5,
+        "back": "/images/silver-palace/minigames/back-4.webp",
+        "portrait": "/images/silver-palace/minigames/contender-4.webp",
+        "art": "/images/silver-palace/minigames/contender-art-4.webp",
+        "stage": "/images/silver-palace/minigames/contender-stage-4.webp"
+      },
+      {
+        "id": 5,
+        "char": "argos",
+        "intel": 6,
+        "back": "/images/silver-palace/minigames/back-5.webp",
+        "portrait": "/images/silver-palace/minigames/contender-5.webp",
+        "art": "/images/silver-palace/minigames/contender-art-5.webp",
+        "stage": "/images/silver-palace/minigames/contender-stage-5.webp"
+      },
+      {
+        "id": 6,
+        "char": "gratia",
+        "intel": 8,
+        "back": "/images/silver-palace/minigames/back-6.webp",
+        "portrait": "/images/silver-palace/minigames/contender-6.webp",
+        "art": "/images/silver-palace/minigames/contender-art-6.webp",
+        "stage": "/images/silver-palace/minigames/contender-stage-6.webp"
+      }
+    ],
+    "halls": [
+      {
+        "id": 101,
+        "player": 1,
+        "name": "Outsiders' Hall",
+        "goals": [
+          120,
+          225,
+          300,
+          1000,
+          1500,
+          2000
+        ],
+        "finale": null,
+        "reward": [
+          [
+            770002,
+            30
+          ],
+          [
+            11201003,
+            3
+          ]
+        ],
+        "chamber": false
+      },
+      {
+        "id": 102,
+        "player": 1,
+        "name": "Public Parlour",
+        "goals": [
+          150,
+          225,
+          300,
+          1000,
+          1500,
+          2000,
+          3000,
+          4500
+        ],
+        "finale": null,
+        "reward": [
+          [
+            770002,
+            30
+          ],
+          [
+            14300002,
+            3
+          ]
+        ],
+        "chamber": false
+      },
+      {
+        "id": 103,
+        "player": 1,
+        "name": "Silent Corridor",
+        "goals": [
+          150,
+          225,
+          300,
+          1000,
+          1500,
+          2000,
+          3000,
+          4500,
+          6000,
+          7000
+        ],
+        "finale": null,
+        "reward": [
+          [
+            770002,
+            30
+          ],
+          [
+            12240001,
+            3
+          ]
+        ],
+        "chamber": false
+      },
+      {
+        "id": 104,
+        "player": 1,
+        "name": "Contender Lounge",
+        "goals": [
+          150,
+          225,
+          300,
+          1000,
+          1500,
+          2000,
+          3000,
+          4500,
+          6000,
+          7000,
+          10500,
+          14000,
+          16000,
+          24000,
+          32000,
+          35000,
+          52500,
+          70000,
+          75000,
+          112500
+        ],
+        "finale": 13,
+        "reward": [
+          [
+            770002,
+            30
+          ],
+          [
+            1,
+            30000
+          ]
+        ],
+        "chamber": false
+      },
+      {
+        "id": 105,
+        "player": 1,
+        "name": "Round Table Hall",
+        "goals": [
+          150,
+          225,
+          300,
+          1100,
+          1650,
+          2200,
+          3500,
+          5250,
+          7000,
+          8000,
+          12000,
+          16000,
+          20000,
+          30000,
+          40000,
+          43000,
+          64500,
+          86000,
+          95000,
+          142500
+        ],
+        "finale": 13,
+        "reward": [
+          [
+            770002,
+            30
+          ],
+          [
+            11201003,
+            5
+          ]
+        ],
+        "chamber": false
+      },
+      {
+        "id": 106,
+        "player": 1,
+        "name": "Velvet Chamber",
+        "goals": [
+          150,
+          225,
+          300,
+          1100,
+          1650,
+          2200,
+          3500,
+          5250,
+          7000,
+          8000,
+          12000,
+          16000,
+          20000,
+          30000,
+          40000,
+          43000,
+          64500,
+          86000,
+          95000,
+          142500,
+          190000,
+          210000
+        ],
+        "finale": 13,
+        "reward": [
+          [
+            770002,
+            30
+          ],
+          [
+            14300002,
+            5
+          ]
+        ],
+        "chamber": false
+      },
+      {
+        "id": 107,
+        "player": 1,
+        "name": "Candlelit Dais",
+        "goals": [
+          150,
+          225,
+          300,
+          1100,
+          1650,
+          2200,
+          3500,
+          5250,
+          7000,
+          8000,
+          12000,
+          16000,
+          20000,
+          30000,
+          40000,
+          43000,
+          64500,
+          86000,
+          95000,
+          142500,
+          190000,
+          210000,
+          315000,
+          420000
+        ],
+        "finale": 15,
+        "reward": [
+          [
+            770002,
+            30
+          ],
+          [
+            12240001,
+            5
+          ]
+        ],
+        "chamber": true
+      },
+      {
+        "id": 108,
+        "player": 1,
+        "name": "Scarlet Depths",
+        "goals": [
+          150,
+          225,
+          300,
+          1500,
+          2250,
+          3000,
+          4000,
+          6000,
+          8000,
+          10000,
+          15000,
+          20000,
+          25000,
+          37500,
+          50000,
+          60000,
+          90000,
+          120000,
+          110000,
+          165000,
+          220000,
+          230000,
+          345000,
+          460000
+        ],
+        "finale": 15,
+        "reward": [
+          [
+            770002,
+            30
+          ],
+          [
+            1,
+            50000
+          ]
+        ],
+        "chamber": true
+      },
+      {
+        "id": 201,
+        "player": 2,
+        "name": "Velvet Chamber",
+        "goals": [
+          150,
+          225,
+          300,
+          1100,
+          1650,
+          2200,
+          3500,
+          5250,
+          7000,
+          8000,
+          12000,
+          16000,
+          20000,
+          30000,
+          40000,
+          43000,
+          64500,
+          86000,
+          95000,
+          142500,
+          190000,
+          210000
+        ],
+        "finale": 13,
+        "reward": [
+          [
+            770002,
+            30
+          ],
+          [
+            11201003,
+            3
+          ]
+        ],
+        "chamber": false
+      },
+      {
+        "id": 202,
+        "player": 2,
+        "name": "Candlelit Dais",
+        "goals": [
+          150,
+          225,
+          300,
+          1100,
+          1650,
+          2200,
+          3500,
+          5250,
+          7000,
+          8000,
+          12000,
+          16000,
+          20000,
+          30000,
+          40000,
+          43000,
+          64500,
+          86000,
+          95000,
+          142500,
+          190000,
+          210000,
+          315000,
+          420000
+        ],
+        "finale": 15,
+        "reward": [
+          [
+            770002,
+            30
+          ],
+          [
+            12240001,
+            3
+          ]
+        ],
+        "chamber": true
+      },
+      {
+        "id": 203,
+        "player": 2,
+        "name": "Scarlet Depths",
+        "goals": [
+          150,
+          225,
+          300,
+          1500,
+          2250,
+          3000,
+          4000,
+          6000,
+          8000,
+          10000,
+          15000,
+          20000,
+          25000,
+          37500,
+          50000,
+          60000,
+          90000,
+          120000,
+          110000,
+          165000,
+          220000,
+          230000,
+          345000,
+          460000
+        ],
+        "finale": 15,
+        "reward": [
+          [
+            770002,
+            30
+          ],
+          [
+            1,
+            30000
+          ]
+        ],
+        "chamber": true
+      },
+      {
+        "id": 301,
+        "player": 3,
+        "name": "Velvet Chamber",
+        "goals": [
+          150,
+          225,
+          300,
+          1100,
+          1650,
+          2200,
+          3500,
+          5250,
+          7000,
+          8000,
+          12000,
+          16000,
+          20000,
+          30000,
+          40000,
+          43000,
+          64500,
+          86000,
+          95000,
+          142500,
+          190000,
+          210000
+        ],
+        "finale": 13,
+        "reward": [
+          [
+            770002,
+            30
+          ],
+          [
+            11201003,
+            3
+          ]
+        ],
+        "chamber": false
+      },
+      {
+        "id": 302,
+        "player": 3,
+        "name": "Candlelit Dais",
+        "goals": [
+          150,
+          225,
+          300,
+          1100,
+          1650,
+          2200,
+          3500,
+          5250,
+          7000,
+          8000,
+          12000,
+          16000,
+          20000,
+          30000,
+          40000,
+          43000,
+          64500,
+          86000,
+          95000,
+          142500,
+          190000,
+          210000,
+          315000,
+          420000
+        ],
+        "finale": 15,
+        "reward": [
+          [
+            770002,
+            30
+          ],
+          [
+            12240001,
+            3
+          ]
+        ],
+        "chamber": true
+      },
+      {
+        "id": 303,
+        "player": 3,
+        "name": "Scarlet Depths",
+        "goals": [
+          150,
+          225,
+          300,
+          1500,
+          2250,
+          3000,
+          4000,
+          6000,
+          8000,
+          10000,
+          15000,
+          20000,
+          25000,
+          37500,
+          50000,
+          60000,
+          90000,
+          120000,
+          110000,
+          165000,
+          220000,
+          230000,
+          345000,
+          460000
+        ],
+        "finale": 15,
+        "reward": [
+          [
+            770002,
+            30
+          ],
+          [
+            1,
+            30000
+          ]
+        ],
+        "chamber": true
+      },
+      {
+        "id": 401,
+        "player": 4,
+        "name": "Velvet Chamber",
+        "goals": [
+          150,
+          225,
+          300,
+          1100,
+          1650,
+          2200,
+          3500,
+          5250,
+          7000,
+          8000,
+          12000,
+          16000,
+          20000,
+          30000,
+          40000,
+          43000,
+          64500,
+          86000,
+          95000,
+          142500,
+          190000,
+          210000
+        ],
+        "finale": 13,
+        "reward": [
+          [
+            770002,
+            30
+          ],
+          [
+            11201003,
+            3
+          ]
+        ],
+        "chamber": false
+      },
+      {
+        "id": 402,
+        "player": 4,
+        "name": "Candlelit Dais",
+        "goals": [
+          150,
+          225,
+          300,
+          1100,
+          1650,
+          2200,
+          3500,
+          5250,
+          7000,
+          8000,
+          12000,
+          16000,
+          20000,
+          30000,
+          40000,
+          43000,
+          64500,
+          86000,
+          95000,
+          142500,
+          190000,
+          210000,
+          315000,
+          420000
+        ],
+        "finale": 15,
+        "reward": [
+          [
+            770002,
+            30
+          ],
+          [
+            12240001,
+            3
+          ]
+        ],
+        "chamber": true
+      },
+      {
+        "id": 403,
+        "player": 4,
+        "name": "Scarlet Depths",
+        "goals": [
+          150,
+          225,
+          300,
+          1500,
+          2250,
+          3000,
+          4000,
+          6000,
+          8000,
+          10000,
+          15000,
+          20000,
+          25000,
+          37500,
+          50000,
+          60000,
+          90000,
+          120000,
+          110000,
+          165000,
+          220000,
+          230000,
+          345000,
+          460000
+        ],
+        "finale": 15,
+        "reward": [
+          [
+            770002,
+            30
+          ],
+          [
+            1,
+            30000
+          ]
+        ],
+        "chamber": true
+      },
+      {
+        "id": 501,
+        "player": 5,
+        "name": "Velvet Chamber",
+        "goals": [
+          150,
+          225,
+          300,
+          1100,
+          1650,
+          2200,
+          3500,
+          5250,
+          7000,
+          8000,
+          12000,
+          16000,
+          20000,
+          30000,
+          40000,
+          43000,
+          64500,
+          86000,
+          95000,
+          142500,
+          190000,
+          210000
+        ],
+        "finale": 13,
+        "reward": [
+          [
+            770002,
+            30
+          ],
+          [
+            11201003,
+            3
+          ]
+        ],
+        "chamber": false
+      },
+      {
+        "id": 502,
+        "player": 5,
+        "name": "Candlelit Dais",
+        "goals": [
+          150,
+          225,
+          300,
+          1100,
+          1650,
+          2200,
+          3500,
+          5250,
+          7000,
+          8000,
+          12000,
+          16000,
+          20000,
+          30000,
+          40000,
+          43000,
+          64500,
+          86000,
+          95000,
+          142500,
+          190000,
+          210000,
+          315000,
+          420000
+        ],
+        "finale": 15,
+        "reward": [
+          [
+            770002,
+            30
+          ],
+          [
+            12240001,
+            3
+          ]
+        ],
+        "chamber": true
+      },
+      {
+        "id": 503,
+        "player": 5,
+        "name": "Scarlet Depths",
+        "goals": [
+          150,
+          225,
+          300,
+          1500,
+          2250,
+          3000,
+          4000,
+          6000,
+          8000,
+          10000,
+          15000,
+          20000,
+          25000,
+          37500,
+          50000,
+          60000,
+          90000,
+          120000,
+          110000,
+          165000,
+          220000,
+          230000,
+          345000,
+          460000
+        ],
+        "finale": 15,
+        "reward": [
+          [
+            770002,
+            30
+          ],
+          [
+            1,
+            30000
+          ]
+        ],
+        "chamber": true
+      },
+      {
+        "id": 601,
+        "player": 6,
+        "name": "Velvet Chamber",
+        "goals": [
+          150,
+          225,
+          300,
+          1100,
+          1650,
+          2200,
+          3500,
+          5250,
+          7000,
+          8000,
+          12000,
+          16000,
+          20000,
+          30000,
+          40000,
+          43000,
+          64500,
+          86000,
+          95000,
+          142500,
+          190000,
+          210000
+        ],
+        "finale": 13,
+        "reward": [
+          [
+            770002,
+            30
+          ],
+          [
+            11201003,
+            3
+          ]
+        ],
+        "chamber": false
+      },
+      {
+        "id": 602,
+        "player": 6,
+        "name": "Candlelit Dais",
+        "goals": [
+          150,
+          225,
+          300,
+          1100,
+          1650,
+          2200,
+          3500,
+          5250,
+          7000,
+          8000,
+          12000,
+          16000,
+          20000,
+          30000,
+          40000,
+          43000,
+          64500,
+          86000,
+          95000,
+          142500,
+          190000,
+          210000,
+          315000,
+          420000
+        ],
+        "finale": 15,
+        "reward": [
+          [
+            770002,
+            30
+          ],
+          [
+            12240001,
+            3
+          ]
+        ],
+        "chamber": true
+      },
+      {
+        "id": 603,
+        "player": 6,
+        "name": "Scarlet Depths",
+        "goals": [
+          150,
+          225,
+          300,
+          1500,
+          2250,
+          3000,
+          4000,
+          6000,
+          8000,
+          10000,
+          15000,
+          20000,
+          25000,
+          37500,
+          50000,
+          60000,
+          90000,
+          120000,
+          110000,
+          165000,
+          220000,
+          230000,
+          345000,
+          460000
+        ],
+        "finale": 15,
+        "reward": [
+          [
+            770002,
+            30
+          ],
+          [
+            1,
+            30000
+          ]
+        ],
+        "chamber": true
+      }
+    ],
+    "packArt": [
+      "/images/silver-palace/minigames/pack-balatropack.webp",
+      "/images/silver-palace/minigames/pack-planetspack.webp",
+      "/images/silver-palace/minigames/pack-tarotspack.webp"
+    ]
+  }
+}
