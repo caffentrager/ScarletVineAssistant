@@ -11,11 +11,15 @@ import numpy as np
 
 class ScreenState(str, Enum):
     HAND = "hand"
+    SEAL_TARGET = "seal_target"
     SHOP = "shop"
     SETTLEMENT = "settlement"
     FINALE_CHOICE = "finale_choice"
     TRANSITION = "transition"
     RUN_END = "run_end"
+    LOBBY = "lobby"
+    STAGE_SELECT = "stage_select"
+    TUTORIAL_POPUP = "tutorial_popup"
     ANIMATING = "animating"
     UNKNOWN = "unknown"
 
@@ -107,6 +111,68 @@ def classify_screen(image_bgr: np.ndarray) -> ScreenClassification:
         (end_box_bgr[:, :, 2].astype(np.float32) - end_box_bgr[:, :, 0].astype(np.float32)).mean()
     )
 
+    # 6. Lobby / Stage Select / Tutorial Popup indicators.
+    emblem_hsv = _slice_norm(hsv, 0.025, 0.038, 0.052, 0.080)
+    top_gold_emblem = float(
+        (
+            (emblem_hsv[:, :, 0] >= 16)
+            & (emblem_hsv[:, :, 0] <= 34)
+            & (emblem_hsv[:, :, 1] >= 55)
+            & (emblem_hsv[:, :, 2] >= 130)
+        ).mean()
+    )
+    lob_btn_hsv = _slice_norm(hsv, 0.790, 0.855, 0.950, 0.900)
+    lobby_btn_bright = float(((lob_btn_hsv[:, :, 2] > 180) & (lob_btn_hsv[:, :, 1] < 45)).mean())
+
+    side_hsv = _slice_norm(hsv, 0.750, 0.120, 0.980, 0.750)
+    stage_side_dark = float((side_hsv[:, :, 2] < 45).mean())
+    start_btn_hsv = _slice_norm(hsv, 0.780, 0.895, 0.960, 0.936)
+    stage_start_beige = float(
+        (
+            (start_btn_hsv[:, :, 0] >= 14)
+            & (start_btn_hsv[:, :, 0] <= 36)
+            & (start_btn_hsv[:, :, 1] >= 18)
+            & (start_btn_hsv[:, :, 1] <= 90)
+            & (start_btn_hsv[:, :, 2] >= 170)
+        ).mean()
+    )
+
+    tut_btn_hsv = _slice_norm(hsv, 0.430, 0.916, 0.570, 0.952)
+    tut_btn_beige = float(
+        (
+            (tut_btn_hsv[:, :, 0] >= 14)
+            & (tut_btn_hsv[:, :, 0] <= 36)
+            & (tut_btn_hsv[:, :, 1] >= 22)
+            & (tut_btn_hsv[:, :, 1] <= 95)
+            & (tut_btn_hsv[:, :, 2] >= 170)
+        ).mean()
+    )
+    tut_top_hsv = _slice_norm(hsv, 0.300, 0.184, 0.700, 0.195)
+    tut_gold_line = float(
+        (
+            (tut_top_hsv[:, :, 0] >= 15)
+            & (tut_top_hsv[:, :, 0] <= 35)
+            & (tut_top_hsv[:, :, 1] >= 40)
+            & (tut_top_hsv[:, :, 2] >= 140)
+        ).mean()
+    )
+
+    # 7. Wax Seal card-targeting modal (SEAL_TARGET): enlarged seal on right, cards shifted up, '취소'/'확인' at bottom.
+    modal_seal_hsv = _slice_norm(hsv, 0.802, 0.278, 0.867, 0.454)
+    modal_seal_red = float(
+        (
+            ((modal_seal_hsv[:, :, 0] <= 12) | (modal_seal_hsv[:, :, 0] >= 166))
+            & (modal_seal_hsv[:, :, 1] > 75)
+            & (modal_seal_hsv[:, :, 2] > 65)
+        ).mean()
+    )
+    modal_cards_hsv = _slice_norm(hsv, 0.260, 0.700, 0.740, 0.860)
+    modal_cards_white = float(
+        ((modal_cards_hsv[:, :, 2] > 180) & (modal_cards_hsv[:, :, 1] < 48)).mean()
+    )
+    modal_cancel_v = _slice_norm(hsv, 0.300, 0.895, 0.445, 0.932)[:, :, 2]
+    modal_cancel_dark = float((modal_cancel_v < 55).mean())
+
     indicators = {
         "book_red": round(book_red, 4),
         "rumor_blue_excess": round(rumor_blue_excess, 2),
@@ -121,7 +187,20 @@ def classify_screen(image_bgr: np.ndarray) -> ScreenClassification:
         "end_prompt_bright": round(end_prompt_bright, 4),
         "end_box_mean": round(end_box_mean, 2),
         "end_box_r_minus_b": round(end_box_r_minus_b, 2),
+        "top_gold_emblem": round(top_gold_emblem, 4),
+        "lobby_btn_bright": round(lobby_btn_bright, 4),
+        "stage_side_dark": round(stage_side_dark, 4),
+        "stage_start_beige": round(stage_start_beige, 4),
+        "tut_btn_beige": round(tut_btn_beige, 4),
+        "tut_gold_line": round(tut_gold_line, 4),
+        "modal_seal_red": round(modal_seal_red, 4),
+        "modal_cards_white": round(modal_cards_white, 4),
+        "modal_cancel_dark": round(modal_cancel_dark, 4),
     }
+
+    # Check Tutorial Popup first (can overlay any screen on first encounter).
+    if tut_btn_beige >= 0.65 and tut_gold_line >= 0.15:
+        return ScreenClassification(ScreenState.TUTORIAL_POPUP, 0.96, indicators)
 
     # Decision hierarchy based on verified UI anchors:
     if book_red >= 0.08:
@@ -134,7 +213,15 @@ def classify_screen(image_bgr: np.ndarray) -> ScreenClassification:
         # Inside match UI (top-left Insider Info bar visible) without steady HAND/SHOP controls -> animation/transition.
         return ScreenClassification(ScreenState.ANIMATING, 0.7, indicators)
 
-    # Not showing top-left Insider Info bar: check Finale Choice / Settlement (gold) / Transition (purple).
+    # Not showing top-left Insider Info bar: check Seal Target modal, Finale/Settlement, Transition, Lobby/Stage, RunEnd.
+    if (
+        book_red < 0.05
+        and modal_seal_red >= 0.18
+        and modal_cards_white >= 0.18
+        and modal_cancel_dark >= 0.50
+    ):
+        return ScreenClassification(ScreenState.SEAL_TARGET, 0.96, indicators)
+
     if banner_gold >= 0.45 and banner_v_delta >= 20.0:
         conf = min(1.0, 0.5 + min(banner_gold / 0.80, 1.0) * 0.5)
         if shop_reroll_dark >= 0.70 and right_btn_dark >= 0.70:
@@ -144,6 +231,12 @@ def classify_screen(image_bgr: np.ndarray) -> ScreenClassification:
     if banner_purple >= 0.40 and banner_v_delta >= 15.0:
         conf = min(1.0, 0.5 + min(banner_purple / 0.70, 1.0) * 0.5)
         return ScreenClassification(ScreenState.TRANSITION, round(conf, 3), indicators)
+
+    if top_gold_emblem >= 0.20 and stage_side_dark >= 0.80 and stage_start_beige >= 0.60:
+        return ScreenClassification(ScreenState.STAGE_SELECT, 0.96, indicators)
+
+    if top_gold_emblem >= 0.20 and lobby_btn_bright >= 0.60:
+        return ScreenClassification(ScreenState.LOBBY, 0.96, indicators)
 
     if (
         end_title_bright >= 0.055

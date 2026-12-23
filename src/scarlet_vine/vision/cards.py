@@ -9,7 +9,7 @@ import cv2
 import numpy as np
 from PIL import Image
 
-from scarlet_vine.rules import Card, Rank, Suit
+from scarlet_vine.rules import Card, InsigniaType, Rank, Suit
 
 _REPO_ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_ASSETS_DIR = _REPO_ROOT / "assets" / "hideout"
@@ -160,9 +160,16 @@ class CardRecognizer:
         return best_suit, best_score
 
     def recognize_card_crop(self, card_bgr: np.ndarray) -> tuple[Card, float, float]:
-        """Recognize rank and suit separately from a single card BGR crop."""
+        """Recognize rank and suit separately from a single card BGR crop (including Chaos cards)."""
         self._ensure_loaded()
         norm = cv2.resize(card_bgr, (_NORM_W, _NORM_H), interpolation=cv2.INTER_AREA)
+        hsv = cv2.cvtColor(norm, cv2.COLOR_BGR2HSV)
+        white_frac = float(((hsv[:, :, 2] > 180) & (hsv[:, :, 1] < 48)).mean())
+        gray_swirl_frac = float(
+            ((hsv[:, :, 1] < 20) & (hsv[:, :, 2] > 45) & (hsv[:, :, 2] <= 210)).mean()
+        )
+        if gray_swirl_frac >= 0.55 and white_frac < 0.25 and float(hsv[:, :, 1].mean()) < 22.0:
+            return Card(rank=Rank.TWO, suit=Suit.ROSE, insignia=InsigniaType.CHAOS), 0.98, 0.98
         rank, r_conf = self._classify_rank(norm)
         suit, s_conf = self._classify_suit(norm)
         return Card(rank=rank, suit=suit), round(r_conf, 4), round(s_conf, 4)
@@ -172,14 +179,16 @@ class CardRecognizer:
         image_bgr: np.ndarray,
         *,
         expected_count: int | None = None,
+        y_shift: float = 0.0,
     ) -> HandRecognitionResult:
         """Detect card slots in the bottom hand band and recognize every card."""
         self._ensure_loaded()
         h, w = image_bgr.shape[:2]
 
         # Strictly below the '카드 내기(N)' button (bottom at ~0.665*H) and above '8/8' label (~0.912*H).
-        by0 = int(round(0.674 * h))
-        by1 = int(round(0.912 * h))
+        # On SEAL_TARGET modal, cards sit ~0.0444*H higher (`y_shift=-0.0444`) above '취소'/'확인'.
+        by0 = max(0, int(round((0.674 + y_shift) * h)))
+        by1 = min(h, int(round((0.912 + y_shift) * h)))
         bx0 = int(round(0.200 * w))
         bx1 = int(round(0.800 * w))
         band = image_bgr[by0:by1, bx0:bx1]
@@ -188,7 +197,12 @@ class CardRecognizer:
 
         hsv = cv2.cvtColor(band, cv2.COLOR_BGR2HSV)
         white_mask = ((hsv[:, :, 2] > 180) & (hsv[:, :, 1] < 48)).astype(np.uint8)
-        col_sum = white_mask.sum(axis=0)
+        # Chaos Insignia cards have an achromatic silver/gray marble swirl (S<20, V in 45..210).
+        chaos_mask = ((hsv[:, :, 1] < 20) & (hsv[:, :, 2] > 45) & (hsv[:, :, 2] <= 210)).astype(
+            np.uint8
+        )
+        card_mask = np.maximum(white_mask, chaos_mask)
+        col_sum = card_mask.sum(axis=0)
         xs = np.where(col_sum > int(0.08 * h))[0]
         if len(xs) < int(0.03 * w):
             return HandRecognitionResult(cards=(), hand_bbox=None)
@@ -218,9 +232,13 @@ class CardRecognizer:
                 card_crop_w = int(round(pitch))
 
         nominal_card_h = int(round(0.1569 * h))
+        # Pure-white top-right header zone strictly above unselected cards (y=0.746*H).
+        # Selected cards score 0.98~1.00 here; unselected cards score 0.00~0.05 even next to a selected left neighbor.
+        sel_ty0 = max(0, int(round((0.690 + y_shift) * h)) - by0)
+        sel_ty1 = max(sel_ty0 + 2, int(round((0.732 + y_shift) * h)) - by0)
+        unselected_search_y0 = max(0, int(round((0.736 + y_shift) * h)) - by0)
 
-        raw_slots: list[tuple[int, Card, float, float, tuple[int, int, int, int]]] = []
-        y_tops: list[int] = []
+        raw_slots: list[tuple[int, Card, float, float, bool, tuple[int, int, int, int]]] = []
         for idx in range(n_cards):
             cx0 = int(round(x_left + idx * pitch))
             # Unstretched full-card width for template matching (top-left rank & pip stay exact scale).
@@ -233,46 +251,58 @@ class CardRecognizer:
             )
             exposed_x1 = max(cx0 + 16, exposed_x1)
 
-            # Find this slot's own top and bottom white-card boundaries strictly within its exposed slice.
+            # Determine selection strictly from the right half of this slot's exposed top header
+            # so an expanded selected left neighbor can NEVER bleed into this slot's selection flag.
             exposed_w = exposed_x1 - cx0
-            pad_x = max(2, int(round(0.06 * exposed_w)))
-            sx0 = max(0, cx0 - bx0 + pad_x)
-            sx1 = min(white_mask.shape[1], max(sx0 + 1, exposed_x1 - bx0 - pad_x))
-            row_frac = white_mask[:, sx0:sx1].mean(axis=1)
-            # Card borders stay >=0.30 even across wide red/blue suit emblems; background is <=0.05.
+            rx0 = max(0, cx0 - bx0 + int(round(0.50 * exposed_w)))
+            rx1 = min(card_mask.shape[1], max(rx0 + 2, exposed_x1 - bx0 - 4))
+            top_right_white = float(card_mask[sel_ty0:sel_ty1, rx0:rx1].mean())
+            is_selected = top_right_white > 0.45
+
+            # Scan vertical card body strictly within this slot's right-half exposed slice.
+            y_scan_start = 0 if is_selected else unselected_search_y0
+            row_frac = card_mask[y_scan_start:, rx0:rx1].mean(axis=1)
             bright_rows = np.where(row_frac > 0.22)[0]
             if len(bright_rows) < int(0.08 * h):
-                continue
+                # Fallback to wider exposed slice if emblem fills right half.
+                pad_x = max(2, int(round(0.06 * exposed_w)))
+                sx0 = max(0, cx0 - bx0 + pad_x)
+                sx1 = min(card_mask.shape[1], max(sx0 + 1, exposed_x1 - bx0 - pad_x))
+                row_frac = card_mask[y_scan_start:, sx0:sx1].mean(axis=1)
+                bright_rows = np.where(row_frac > 0.22)[0]
+                if len(bright_rows) < int(0.08 * h):
+                    continue
 
             # Bridge interior emblem dips while separating disconnected stray highlights.
             max_gap = max(6, int(round(0.025 * h)))
             splits = np.where(np.diff(bright_rows) > max_gap)[0] + 1
             runs = np.split(bright_rows, splits)
             longest = max(runs, key=len)
-            cy0 = by0 + int(longest[0])
-            cy1 = min(h, max(by0 + int(longest[-1]) + 1, cy0 + nominal_card_h))
+            cy0 = by0 + y_scan_start + int(longest[0])
+            cy1 = min(h, max(by0 + y_scan_start + int(longest[-1]) + 1, cy0 + nominal_card_h))
             # Selected cards pop slightly larger (~18.4% H); unselected cards are ~15.7% H.
             cy1 = min(cy1, cy0 + int(round(0.188 * h)))
 
-            crop = image_bgr[cy0:cy1, cx0:crop_x1]
+            # Selected cards expand proportionally (~1.15x taller & wider around center).
+            # Match the crop width to the observed card height so rank glyphs stay unstretched.
+            rec_x0 = cx0
+            rec_x1 = crop_x1
+            if is_selected:
+                aspect_w = int(round((cy1 - cy0) * (_NORM_W / _NORM_H)))
+                extra_w = max(0, aspect_w - card_crop_w)
+                if extra_w > 0:
+                    rec_x0 = max(0, cx0 - extra_w // 3)
+                    rec_x1 = min(w, rec_x0 + aspect_w)
+
+            crop = image_bgr[cy0:cy1, rec_x0:rec_x1]
             if crop.size == 0:
                 continue
 
             card, r_conf, s_conf = self.recognize_card_crop(crop)
-            y_tops.append(cy0)
-            raw_slots.append((idx, card, r_conf, s_conf, (cx0, cy0, exposed_x1, cy1)))
+            raw_slots.append((idx, card, r_conf, s_conf, is_selected, (cx0, cy0, exposed_x1, cy1)))
 
         if not raw_slots:
             return HandRecognitionResult(cards=(), hand_bbox=None)
-
-        # Unselected cards sit at ~0.7458*H; selected cards pop upward by ~0.0625*H (~90px at 1440p).
-        baseline_y = max(y_tops)
-        # If every single card is selected (unlikely when >5 cards, possible when <=5),
-        # fall back to expected unselected baseline ~0.7458*H.
-        expected_unselected_y = int(round(0.7458 * h))
-        if abs(baseline_y - expected_unselected_y) > int(0.030 * h):
-            baseline_y = expected_unselected_y
-        sel_threshold = int(round(0.025 * h))
 
         detected = tuple(
             DetectedCard(
@@ -280,10 +310,10 @@ class CardRecognizer:
                 card=card,
                 rank_confidence=r_conf,
                 suit_confidence=s_conf,
-                selected=(baseline_y - bbox[1]) > sel_threshold,
+                selected=is_sel,
                 bbox=bbox,
             )
-            for slot_idx, card, r_conf, s_conf, bbox in raw_slots
+            for slot_idx, card, r_conf, s_conf, is_sel, bbox in raw_slots
         )
         hand_bbox = (
             min(c.bbox[0] for c in detected),

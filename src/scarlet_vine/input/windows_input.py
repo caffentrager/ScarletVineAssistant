@@ -275,14 +275,15 @@ class SafeGameInput:
         slot_index: int,
         *,
         expected_selected: bool,
+        expected_state: ScreenState = ScreenState.HAND,
         require_foreground: bool = True,
         settle_sec: float = 0.25,
     ) -> InputVerificationResult:
-        """Click one card slot in HAND and verify its `selected` state flipped as expected."""
+        """Click one card slot in HAND or SEAL_TARGET and verify its `selected` state flipped."""
         self._assert_input_enabled()
         obs = self._capture_fn(self.window)
-        if obs.screen.state is not ScreenState.HAND or obs.hand is None:
-            raise InputAbortError(f"Expected HAND screen, got {obs.screen.state.value!r}")
+        if obs.screen.state is not expected_state or obs.hand is None:
+            raise InputAbortError(f"Expected {expected_state.value.upper()} screen, got {obs.screen.state.value!r}")
 
         target = next((c for c in obs.hand.cards if c.slot_index == slot_index), None)
         if target is None:
@@ -291,24 +292,25 @@ class SafeGameInput:
             return InputVerificationResult(
                 accepted=True,
                 action=f"card_slot_{slot_index + 1}",
-                state_before=ScreenState.HAND,
-                state_after=ScreenState.HAND,
+                state_before=expected_state,
+                state_after=expected_state,
                 detail=f"Slot {slot_index + 1} already selected={expected_selected}",
             )
 
         x0, y0, x1, y1 = target.bbox
-        cx = (x0 + x1) // 2
+        # Click slightly right-of-center of the exposed slice so an expanded left neighbor cannot intercept it.
+        cx = x0 + int(round((x1 - x0) * 0.58))
         cy = (y0 + y1) // 2
         self.click_client_pixel(
             cx,
             cy,
-            expected_state=ScreenState.HAND,
+            expected_state=expected_state,
             require_foreground=require_foreground,
         )
         self._sleep(settle_sec)
 
         after = self._capture_fn(self.window)
-        if after.screen.state is not ScreenState.HAND or after.hand is None:
+        if after.screen.state is not expected_state or after.hand is None:
             raise InputAbortError(
                 f"Screen unexpectedly changed to {after.screen.state.value!r} after clicking card."
             )
@@ -318,7 +320,7 @@ class SafeGameInput:
             return InputVerificationResult(
                 accepted=False,
                 action=f"card_slot_{slot_index + 1}",
-                state_before=ScreenState.HAND,
+                state_before=expected_state,
                 state_after=after.screen.state,
                 detail=(
                     f"Selection mismatch on slot {slot_index + 1}: "
@@ -329,7 +331,7 @@ class SafeGameInput:
         return InputVerificationResult(
             accepted=True,
             action=f"card_slot_{slot_index + 1}",
-            state_before=ScreenState.HAND,
+            state_before=expected_state,
             state_after=after.screen.state,
             detail=f"Slot {slot_index + 1} ({after_card.card.deck_key}) verified selected={expected_selected}",
         )

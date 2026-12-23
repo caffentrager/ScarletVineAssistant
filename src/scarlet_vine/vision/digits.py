@@ -379,3 +379,14 @@ class HudDigitRecognizer:
         money = self._read_int(_slice_norm(image_bgr, 0.175, 0.036, 0.235, 0.072))
         deck_rem, deck_tot = self._read_pair(_slice_norm(image_bgr, 0.778, 0.920, 0.840, 0.955))
         return HudReading(money=money, deck_remaining=deck_rem, deck_total=deck_tot)
+
+    def read_seal_target_hud(self, image_bgr: np.ndarray) -> HudReading:
+        """Read hand/deck counts visible on the SEAL_TARGET modal."""
+        hand_cnt, hand_lim = self._read_pair(_slice_norm(image_bgr, 0.478, 0.914, 0.522, 0.946))
+        deck_rem, deck_tot = self._read_pair(_slice_norm(image_bgr, 0.800, 0.928, 0.858, 0.962))
+        return HudReading(
+            hand_count=hand_cnt,
+            hand_limit=hand_lim,
+            deck_remaining=deck_rem,
+            deck_total=deck_tot,
+        )

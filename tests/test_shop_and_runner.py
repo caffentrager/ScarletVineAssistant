@@ -298,3 +298,100 @@ def test_owned_confidant_recognizer_and_turn5_discard_choice() -> None:
     rep = runner.step_once()
     assert rep.action == "DRY_DISCARD", f"Expected DISCARD on Turn 5 with 5 discards left, got: {rep}"
     assert [c.confidant_id for c in runner.state.owned_confidants] == [49, 8]
+
+
+def test_tactical_play_as_discard_preserves_straight_core_with_radiatio(tmp_path: Path) -> None:
+    """When 0 discards remain with Straight and Narrow (#30) + Radiatio (#15), dump junk cards instead of burning K-J-9-8."""
+    from scarlet_vine.rules import ActiveConfidant
+
+    # Hand has K-Q-J-9 (1 card from Straight) + low pair 5-5 + junk 3, 2; target=12,000, discards=0, plays=3.
+    hand_keys = ["Rose-K", "Moon-Q", "Feather-J", "Snowflake-9", "Moon-5", "Feather-5", "Rose-3", "Snowflake-2"]
+    dets = tuple(
+        DetectedCard(i, Card.from_deck_key(k), 0.96, 0.95, False, (600 + i * 150, 1074, 745 + i * 150, 1250))
+        for i, k in enumerate(hand_keys)
+    )
+    obs = FrameObservation(
+        ScreenClassification(ScreenState.HAND, 1.0, {}),
+        HandRecognitionResult(cards=dets, hand_bbox=(600, 1074, 1800, 1250)),
+        HudReading(
+            money=20,
+            turn_current=11,
+            turn_total=12,
+            my_score=3415,
+            opponent_score=12000,
+            discards_left=0,
+            plays_left=3,
+            hand_count=8,
+            hand_limit=8,
+            deck_remaining=32,
+            deck_total=52,
+        ),
+    )
+
+    engine = VisionEngine(required_consecutive=1)
+    engine.analyze_frame = lambda _img: obs  # type: ignore[method-assign]
+    runner = AutoMatchRunner(
+        _dummy_window(),
+        config=RunnerConfig(allow_input=False),
+        engine=engine,
+        logger=MatchLogger(db_path=tmp_path / "draw_play.db"),
+        capture_bgr_fn=lambda _w: np.zeros((10, 10, 3), dtype=np.uint8),
+        sleep_fn=lambda _: None,
+        log_fn=lambda _: None,
+    )
+    # Equip Turn 11 Straight deck: Straight and Narrow (#30 x8), Elite Privilege (#32), Encore (#34), Radiatio (#15).
+    runner.state.owned_confidants = [
+        ActiveConfidant(6),
+        ActiveConfidant(30),
+        ActiveConfidant(32),
+        ActiveConfidant(34),
+        ActiveConfidant(15),
+    ]
+    runner.state.hand_levels["Straight"] = 4
+
+    rep = runner.step_once()
+    assert rep.action == "DRY_PLAY"
+    assert "TACTICAL DRAW PLAY" in rep.detail, f"Expected TACTICAL DRAW PLAY, got: {rep.detail}"
+    # Must dump low junk slots (5, 6, 7, 8) and PRESERVE Straight draw core K-Q-J-9 (slots 1, 2, 3, 4)!
+    assert "[5, 6, 7, 8]" in rep.detail, f"Expected dumping junk slots [5, 6, 7, 8], got: {rep.detail}"
+
+    # Counter-case: when plays_left == 2 and current hand already scores solidly (>=25% of remaining target),
+    # MUST play the solid hand instead of gambling a 21-pt High Card dump!
+    solid_keys = ["Rose-K", "Moon-K", "Feather-9", "Snowflake-9", "Moon-A", "Feather-Q", "Rose-7", "Snowflake-4"]
+    solid_dets = tuple(
+        DetectedCard(i, Card.from_deck_key(k), 0.96, 0.95, False, (600 + i * 150, 1074, 745 + i * 150, 1250))
+        for i, k in enumerate(solid_keys)
+    )
+    solid_obs = FrameObservation(
+        ScreenClassification(ScreenState.HAND, 1.0, {}),
+        HandRecognitionResult(cards=solid_dets, hand_bbox=(600, 1074, 1800, 1250)),
+        HudReading(
+            money=20,
+            turn_current=10,
+            turn_total=12,
+            my_score=4135,
+            opponent_score=8000,
+            discards_left=0,
+            plays_left=2,
+            hand_count=8,
+            hand_limit=8,
+            deck_remaining=32,
+            deck_total=52,
+        ),
+    )
+    engine2 = VisionEngine(required_consecutive=1)
+    engine2.analyze_frame = lambda _img: solid_obs  # type: ignore[method-assign]
+    runner2 = AutoMatchRunner(
+        _dummy_window(),
+        config=RunnerConfig(allow_input=False),
+        engine=engine2,
+        logger=MatchLogger(db_path=tmp_path / "no_dump.db"),
+        capture_bgr_fn=lambda _w: np.zeros((10, 10, 3), dtype=np.uint8),
+        sleep_fn=lambda _: None,
+        log_fn=lambda _: None,
+    )
+    runner2.state.owned_confidants = [ActiveConfidant(7), ActiveConfidant(12), ActiveConfidant(32), ActiveConfidant(34)]
+    runner2.state.hand_levels["Two Pair"] = 5
+    rep2 = runner2.step_once()
+    assert rep2.action == "DRY_PLAY"
+    assert "TACTICAL DRAW PLAY" not in rep2.detail, f"Should play solid Two Pair on plays_left==2, got: {rep2.detail}"

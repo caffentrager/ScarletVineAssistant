@@ -30,6 +30,9 @@ class FrameObservation:
                 )
             )
             return (self.screen.state, cards_sig, hud_sig)
+        if self.screen.state is ScreenState.SEAL_TARGET and self.hand is not None:
+            cards_sig = tuple((c.card.deck_key, c.selected) for c in self.hand.cards)
+            return (self.screen.state, cards_sig)
         if self.screen.state is ScreenState.SHOP:
             money = None if self.hud is None else self.hud.money
             return (self.screen.state, money)
@@ -67,7 +70,7 @@ class FrameStabilityFilter:
         self._streak = 0
 
     def update(self, obs: FrameObservation) -> StableState:
-        if obs.screen.state is ScreenState.HAND:
+        if obs.screen.state in (ScreenState.HAND, ScreenState.SEAL_TARGET):
             if obs.hand is None or not obs.hand.cards:
                 self.reset()
                 return StableState(False, 0, obs, "No hand cards detected")

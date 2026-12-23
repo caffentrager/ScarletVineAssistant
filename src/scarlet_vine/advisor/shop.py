@@ -1,8 +1,11 @@
-"""Shop economy and interest comparison helper (Table Service)."""
+"""Shop economy, Wax Seal purchase, Confidant replacement, and reroll advisors (Table Service)."""
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from dataclasses import dataclass
+
+from scarlet_vine.data import load_dataset
 
 
 def interest_for_balance(balance: int, *, step: int = 5, cap: int = 5) -> int:
@@ -124,6 +127,38 @@ _LAGER_HAND_PRIORITY: dict[str, float] = {
     "High Card": 42.0,
 }
 
+# Base purchase priority for Wax Seals (consumed on SHOP or HAND).
+_SEAL_PRIORITY: dict[int, float] = {
+    4: 92.0,   # Data Leak (Double Insider Info — instant economy spike when balance >= 10)
+    15: 84.0,  # Ingratiation (Delight x1.5 permanent)
+    10: 80.0,  # Disappearance (Lurk x1.5 while held in hand)
+    14: 76.0,  # Affectation (Cunning +10 Mult permanent)
+    1: 72.0,   # Empowerment (Bellow +4 Mult x2 cards)
+    11: 70.0,  # Offering (Sacrifice x2 Mult burst)
+    13: 68.0,  # Deterrence (Fear +50 Chips permanent)
+    2: 66.0,   # Ascension (Seize +30 Chips x2 cards)
+    18: 66.0,  # 붕괴 (Destroy up to 2 cards — deck thinning)
+    12: 64.0,  # Chains (Bind +3 Insider Info/round — early economy)
+    3: 62.0,   # Alchemy (Morph any suit — huge in Flush builds)
+    16: 68.0,  # Fission (Duplicate 1 card)
+    5: 58.0,   # Frost Over (3x Snowflake — instant Flush maker)
+    6: 58.0,   # Spout Wings (3x Feather — instant Flush maker)
+    7: 58.0,   # Verdant Growth (3x Rose — instant Flush maker)
+    8: 58.0,   # Moonlight Fervour (3x Moon — instant Flush maker)
+    9: 28.0,   # Transformation (Chaos: removes rank & suit — skip unless Radiatio/Commoner's)
+    17: 20.0,  # Unnamed Seal #17 — skip until effect confirmed
+}
+
+_SEAL_SUIT_CONFIDANTS: dict[int, set[int]] = {
+    5: {1, 9, 14, 18, 19, 20},
+    6: {4, 9, 14, 18, 19, 20},
+    7: {2, 9, 14, 18, 19, 20},
+    8: {3, 9, 14, 18, 19, 20},
+    3: {9, 14, 18, 19, 20},
+}
+
+_SCALING_CONFIDANT_IDS: set[int] = {23, 38, 47, 54, 56, 58}
+
 
 @dataclass(frozen=True)
 class ShopChoice:
@@ -136,6 +171,19 @@ class ShopChoice:
     score: float
     analysis: ShopPurchaseAnalysis
     buy_button_norm: tuple[float, float]
+
+
+@dataclass(frozen=True)
+class ConfidantReplacementPlan:
+    sell_slot_index: int
+    sell_confidant_id: int
+    sell_name: str
+    sell_value: int
+    sell_retain_score: float
+    sell_click_norm: tuple[float, float]
+    sell_button_norm: tuple[float, float]
+    buy_choice: ShopChoice
+    upgrade_delta: float
 
 
 # Archetype tags so owned Confidants boost matching shop Confidants and Lagers (+20 synergy).
@@ -176,16 +224,45 @@ def _owned_archetypes(owned_confidant_ids: set[int]) -> set[str]:
     return tags
 
 
+def confidant_retain_score(
+    confidant_id: int,
+    *,
+    other_owned_ids: set[int],
+    stack_count: float = 0.0,
+    remaining_turns: int = 5,
+) -> float:
+    """Estimate the value of keeping an already-owned Confidant (protects scaled carries & synergies)."""
+    base = _CONFIDANT_PRIORITY.get(confidant_id, 25.0)
+    other_arch = _owned_archetypes(other_owned_ids)
+    synergy = 20.0 if other_arch.intersection(_CONFIDANT_ARCHETYPES.get(confidant_id, ())) else 0.0
+    scale_bonus = (stack_count * 12.0) if (confidant_id in _SCALING_CONFIDANT_IDS and stack_count > 0) else 0.0
+    # Silverium Insight (#17) is strong early economy, but replaceable in the final 2 turns for raw scoring.
+    econ_adjust = 0.0
+    if confidant_id == 17:
+        econ_adjust = 8.0 if remaining_turns >= 4 else (-18.0 if remaining_turns <= 2 else 0.0)
+    return round(base + synergy + scale_bonus + econ_adjust, 2)
+
+
+def _confidant_sell_value(confidant_id: int) -> int:
+    try:
+        return max(1, load_dataset().confidant_by_id(confidant_id).sell)
+    except Exception:
+        return 2
+
+
 def choose_next_shop_purchase(
     items,
     *,
     balance: int,
     owned_confidant_ids: set[int],
     confidant_slots_max: int = 5,
+    owned_seals_count: int = 0,
+    seal_slots_max: int = 2,
     remaining_turns: int = 5,
     min_value_score: float = 50.0,
+    enable_seals: bool = True,
 ) -> ShopChoice | None:
-    """Pick the highest-value affordable Shop item while factoring slot limits, synergy, and interest."""
+    """Pick the highest-value affordable Shop item (Confidant, Lager, or Wax Seal)."""
     candidates: list[ShopChoice] = []
     active_archetypes = _owned_archetypes(owned_confidant_ids)
 
@@ -206,7 +283,6 @@ def choose_next_shop_purchase(
             )
             if not (analysis.affordable and analysis.has_free_slot):
                 continue
-            # Conditional/deck-dependent/unnamed Confidants default to 20 so we never waste slots on dead weight.
             base = _CONFIDANT_PRIORITY.get(item.item_id, 20.0)
             synergy_bonus = (
                 20.0
@@ -261,12 +337,157 @@ def choose_next_shop_purchase(
                         buy_button_norm=item.buy_button_norm,
                     )
                 )
-        # Seals require interactive card targeting modal; skip automatic seal purchase for safety.
+        elif item.category == "seal" and enable_seals:
+            if item.item_id is None:
+                continue
+            analysis = analyze_shop_purchase(
+                item.name,
+                price=item.price,
+                balance=balance,
+                slots_used=owned_seals_count,
+                slots_max=seal_slots_max,
+                remaining_turns=remaining_turns,
+                consumes_slot=True,
+            )
+            if not (analysis.affordable and analysis.has_free_slot):
+                continue
+            sid = item.item_id
+            # Data Leak (#4): only profitable when remaining balance after purchase >= 6 (gains >= +6 info!).
+            if sid == 4 and analysis.balance_after < 6:
+                continue
+            # Chains (#12) only pays off with >= 3 turns left.
+            if sid == 12 and remaining_turns < 3:
+                continue
+            base = _SEAL_PRIORITY.get(sid, 20.0)
+            synergy_bonus = 0.0
+            if sid in _SEAL_SUIT_CONFIDANTS and owned_confidant_ids.intersection(_SEAL_SUIT_CONFIDANTS[sid]):
+                synergy_bonus = 22.0
+            elif sid == 9 and owned_confidant_ids.intersection({15, 25}):
+                synergy_bonus = 35.0
+            elif sid in (14, 15, 16) and "face" in active_archetypes:
+                synergy_bonus = 10.0
+            # Data Leak pays for itself immediately so no interest penalty!
+            interest_penalty = (
+                0.0
+                if sid == 4
+                else analysis.interest_loss_next_turn * min(remaining_turns, 4) * 4.5
+            )
+            net_score = base + synergy_bonus - item.price * 1.15 - interest_penalty
+            if net_score >= min_value_score:
+                candidates.append(
+                    ShopChoice(
+                        slot_index=item.slot_index,
+                        category=item.category,
+                        item_id=sid,
+                        name=item.name,
+                        hand_name=None,
+                        price=item.price,
+                        score=round(net_score, 2),
+                        analysis=analysis,
+                        buy_button_norm=item.buy_button_norm,
+                    )
+                )
 
     if not candidates:
         return None
     candidates.sort(key=lambda c: c.score, reverse=True)
     return candidates[0]
+
+
+def plan_confidant_replacement(
+    items,
+    owned_on_screen: Sequence,
+    *,
+    balance: int,
+    stack_counts: dict[int, float] | None = None,
+    confidant_slots_max: int = 5,
+    remaining_turns: int = 5,
+    min_upgrade_delta: float = 15.0,
+) -> ConfidantReplacementPlan | None:
+    """When Confidant slots are full, find a high-impact upgrade worth selling the weakest owned Confidant for."""
+    if len(owned_on_screen) < confidant_slots_max:
+        return None
+
+    stacks = stack_counts or {}
+    owned_ids = {o.confidant_id for o in owned_on_screen}
+
+    # Evaluate retain value of every currently owned Confidant on the left panel.
+    scored_owned: list[tuple[float, object, int]] = []
+    for o in owned_on_screen:
+        other_ids = owned_ids - {o.confidant_id}
+        ret = confidant_retain_score(
+            o.confidant_id,
+            other_owned_ids=other_ids,
+            stack_count=stacks.get(o.confidant_id, 0.0),
+            remaining_turns=remaining_turns,
+        )
+        scored_owned.append((ret, o, _confidant_sell_value(o.confidant_id)))
+
+    scored_owned.sort(key=lambda t: (t[0], t[1].slot_index))
+    weakest_retain, weakest_obj, sell_val = scored_owned[0]
+    remaining_ids = owned_ids - {weakest_obj.confidant_id}
+    remaining_arch = _owned_archetypes(remaining_ids)
+
+    best_plan: ConfidantReplacementPlan | None = None
+    for item in items:
+        if (
+            item.sold_out
+            or item.category != "confidant"
+            or item.item_id is None
+            or item.price is None
+            or item.price <= 0
+            or item.item_id in owned_ids
+        ):
+            continue
+
+        effective_balance = balance + sell_val
+        analysis = analyze_shop_purchase(
+            item.name,
+            price=item.price,
+            balance=effective_balance,
+            slots_used=len(owned_on_screen) - 1,
+            slots_max=confidant_slots_max,
+            remaining_turns=remaining_turns,
+            consumes_slot=True,
+        )
+        if not analysis.affordable:
+            continue
+
+        cand_base = _CONFIDANT_PRIORITY.get(item.item_id, 20.0)
+        cand_synergy = (
+            20.0 if remaining_arch.intersection(_CONFIDANT_ARCHETYPES.get(item.item_id, ())) else 0.0
+        )
+        # Factor the net gold outlay & interest drop into the upgrade threshold.
+        net_gold_cost = max(0, item.price - sell_val)
+        interest_penalty = analysis.interest_loss_next_turn * min(remaining_turns, 4) * 3.0
+        cand_effective = cand_base + cand_synergy - net_gold_cost * 0.8 - interest_penalty
+        delta = round(cand_effective - weakest_retain, 2)
+
+        if delta >= min_upgrade_delta and (best_plan is None or delta > best_plan.upgrade_delta):
+            buy_choice = ShopChoice(
+                slot_index=item.slot_index,
+                category="confidant",
+                item_id=item.item_id,
+                name=item.name,
+                hand_name=None,
+                price=item.price,
+                score=round(cand_effective, 2),
+                analysis=analysis,
+                buy_button_norm=item.buy_button_norm,
+            )
+            best_plan = ConfidantReplacementPlan(
+                sell_slot_index=weakest_obj.slot_index,
+                sell_confidant_id=weakest_obj.confidant_id,
+                sell_name=weakest_obj.name,
+                sell_value=sell_val,
+                sell_retain_score=weakest_retain,
+                sell_click_norm=weakest_obj.click_norm,
+                sell_button_norm=weakest_obj.sell_button_norm,
+                buy_choice=buy_choice,
+                upgrade_delta=delta,
+            )
+
+    return best_plan
 
 
 def should_reroll_shop(
@@ -289,4 +510,3 @@ def should_reroll_shop(
     need_power = owned_confidants_count < confidant_slots_max or remaining_turns <= 3
     can_afford = (balance - cost) >= reserve
     return (need_power and can_afford), cost
-

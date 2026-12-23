@@ -117,6 +117,8 @@ class Card:
 
     @property
     def deck_key(self) -> str:
+        if self.is_chaos:
+            return "Chaos"
         return f"{self.suit.value}-{self.rank.label}"
 
     @property
@@ -152,6 +154,14 @@ class Card:
         edition: EditionType | None = None,
         bonus_chips: int = 0,
     ) -> Card:
+        if key.strip().lower() == "chaos":
+            return cls(
+                rank=Rank.TWO,
+                suit=Suit.ROSE,
+                insignia=InsigniaType.CHAOS,
+                edition=edition,
+                bonus_chips=bonus_chips,
+            )
         suit_str, rank_str = key.split("-", 1)
         return cls(
             rank=Rank.from_label(rank_str),

@@ -229,6 +229,33 @@ def test_overlay_controller_decisions() -> None:
     assert len(vm2.highlight_indices) >= 1
 
 
+def test_overlay_controller_shop_recommendations() -> None:
+    from scarlet_vine.vision import ShopSlotItem
+
+    class _StubShopRec:
+        def recognize_shop(self, _bgr):
+            return (
+                ShopSlotItem(0, "confidant", 19, "Family Ties", None, 6, 0.92, False, (0.448, 0.440)),
+                ShopSlotItem(1, "lager", None, "Golden Lager", "Flush", 3, 0.91, False, (0.731, 0.440)),
+                ShopSlotItem(2, "seal", 5, "Seal #5", None, 4, 0.88, False, (0.448, 0.643)),
+                ShopSlotItem(3, "empty", None, "", None, None, 0.0, True, (0.731, 0.643)),
+            )
+
+    ctrl = OverlayController(shop_recognizer=_StubShopRec())
+    filt = FrameStabilityFilter(required_consecutive=1)
+    obs = FrameObservation(
+        screen=ScreenClassification(ScreenState.SHOP, 1.0, {}),
+        hand=None,
+        hud=HudReading(money=25, deck_remaining=52),
+    )
+    dummy_bgr = np.zeros((300, 400, 3), dtype=np.uint8)
+    vm = ctrl.build_view_model(filt.update(obs), bgr=dummy_bgr)
+    assert vm.action == "SHOP_BUY"
+    assert vm.recommended_shop_slot == 0
+    assert "Family Ties" in vm.headline
+    assert len(vm.shop_items) == 4
+
+
 @pytest.mark.skipif(
     not (CAPTURES_DIR / "hand_r1.png").exists() or not (CAPTURES_DIR / "shop_r1.png").exists(),
     reason="Local real game captures not present",
@@ -308,3 +335,30 @@ def test_local_real_captures_end_to_end() -> None:
         ]
         assert obs_9.hand.min_rank_confidence >= 0.90
         assert obs_9.hand.min_suit_confidence >= 0.85
+
+        # Synthetic 9-card overlap + neighbor-bleed test: pop slot 0 and slot 3 up & widen by 15%
+        # to simulate selected cards overhanging slots 1 and 4; slots 1 and 4 MUST stay selected=False!
+        sim = cv2.imread(str(CAPTURES_DIR / "debug_stuck.png")).copy()
+        h, w = sim.shape[:2]
+        for pop_idx in (0, 3):
+            x0, y0, x1, y1 = obs_9.hand.cards[pop_idx].bbox
+            card_crop = sim[y0:y1, x0 : min(w, x0 + int(round(0.0576 * w)))].copy()
+            # Pop up by 90px and expand 14% wider to the right over the unselected neighbor!
+            new_w = int(round(card_crop.shape[1] * 1.14))
+            new_h = int(round(card_crop.shape[0] * 1.14))
+            popped = cv2.resize(card_crop, (new_w, new_h), interpolation=cv2.INTER_AREA)
+            py0 = max(0, y0 - int(round(0.0625 * h)))
+            sim[py0 : py0 + new_h, x0 : min(w, x0 + new_w)] = popped[:, : min(new_w, w - x0)]
+        obs_sim = engine.analyze_frame(sim)
+        assert obs_sim.hand is not None
+        assert [c.selected for c in obs_sim.hand.cards] == [
+            True,
+            False,
+            False,
+            True,
+            False,
+            False,
+            False,
+            False,
+            False,
+        ]

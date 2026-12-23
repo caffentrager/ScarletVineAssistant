@@ -61,6 +61,17 @@ class VisionEngine:
             )
             hand = self.card_recognizer.recognize_hand(image_bgr, expected_count=expected_count)
             return FrameObservation(screen=screen, hand=hand, hud=hud)
+        if screen.state is ScreenState.SEAL_TARGET:
+            hud = self.digit_recognizer.read_seal_target_hud(image_bgr)
+            expected_count = (
+                hud.hand_count
+                if hud.hand_count is not None and 1 <= hud.hand_count <= 10
+                else None
+            )
+            hand = self.card_recognizer.recognize_hand(
+                image_bgr, expected_count=expected_count, y_shift=-0.0444
+            )
+            return FrameObservation(screen=screen, hand=hand, hud=hud)
         if screen.state is ScreenState.SHOP:
             hud = self.digit_recognizer.read_shop_hud(image_bgr)
             return FrameObservation(screen=screen, hand=None, hud=hud)
